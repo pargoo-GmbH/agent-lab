@@ -88,13 +88,15 @@ Before reporting **all PRs prepared**, recheck the recorded or unambiguously rec
 
 ## Choose the Current Phase
 
-Use the first matching state after reconciliation. An open or merged PR does not suppress an actionable missing requirement for the current scope.
+After reconciliation, route apparently complete implementation awaiting acceptance or reporting through Finish implementation before recommending reporting, even when manual evidence is missing. For a split parent, use the parent integration gate after required child delivery. Preserve existing reporting and Review Cycle re-entry rules.
+
+Use the first matching state. An open or merged PR does not suppress an actionable missing requirement for the current scope.
 
 1. **Needs discovery**: the task or issue has only a rough idea, links, or materially incomplete requirements.
 2. **Needs refinement**: requirements are sufficiently clear, but no issue exists or the existing issue still needs its implementation brief or split decision.
 3. **Ready to implement**: the current issue has an adequate brief and testable acceptance criteria, with no implementation yet complete.
-4. **Implementation in progress**: code is incomplete, has known failures, or has blocking review feedback.
-5. **Ready to report**: implementation appears complete and every acceptance criterion has credible evidence, but `report-implementation` has not successfully completed for this issue.
+4. **Implementation in progress**: code is incomplete, has known failures or blocking review feedback, or implementation is complete but its testing decision, feedback, or acceptance evidence is pending.
+5. **Ready to report**: Finish implementation has resolved the applicable testing opportunity and every acceptance criterion has credible evidence, but `report-implementation` has not successfully completed for this issue.
 6. **Ready for PR**: reporting succeeded and an eligible deliverable has no verified PR.
 7. **Waiting for merge**: an intended PR is open and no required work can progress before the relevant merge or review.
 8. **Ready for next child**: the relevant dependency delivery gates passed and another unblocked child remains.
@@ -231,11 +233,17 @@ Do not run `report-implementation` at commit checkpoints. Resume implementation 
 
 ### Finish implementation
 
-When the current issue appears fully implemented, map each acceptance criterion to available code, automated checks, or explicit manual evidence. If any criterion is incomplete, failed, or unsupported, remain in implementation and state what is missing.
+When implementation appears complete, reuse applicable initial technical verification and run only additional checks needed for testing readiness. Leave full verification and independent review to the reporting gate.
 
-If all criteria appear satisfied, recommend the reporting phase and wait. The user's confirmation authorizes running `report-implementation`; it does not override that skill's acceptance, review, or verification gates.
+After initial verification, offer guided user acceptance testing whenever the user can meaningfully evaluate the functionality, before independent review and reporting. Honor requests to test earlier or later. When preparing an applicable offer, fulfilling an explicit testing request, or acting on feedback that needs testing guidance, read [Guided User Acceptance Testing](references/user-acceptance-testing.md) if its instructions are not already available in context.
 
-Pass `report-implementation` the established Issue, implementation scope and intended base, available verification evidence, and active Review Cycle state/scope/count with useful previous findings. Set `independent review required: yes`. Reuse known context; reporting delegates the detailed reviewer assignment to `review-implementation`. Do not spawn the reviewer directly.
+If the user chooses to test, wait for feedback or explicit direction to proceed. Reuse applicable acceptance, decline, or direction to proceed without repeating the offer or the decision. Declined, deferred, interrupted, or unavailable optional testing neither proves acceptance nor fails technical verification. Apply Core Rule 2 when deciding what to ask next.
+
+Route requested changes through existing Implementation Authorization and, for material scope changes, Refinement and Pre-implementation Assessment. Repeat affected checks and renew the testing offer only when meaningful changes or new evidence warrant it. Reuse evidence only while it applies, including after late feedback. Preserve existing Review Cycle authorization, counters, limits, and stop conditions.
+
+Then map each acceptance criterion to available code, automated checks, or explicit manual evidence. If any criterion is incomplete, failed, or unsupported, remain in implementation and state what is missing. If all criteria appear satisfied and reporting applies, recommend it and wait unless already explicitly authorized. Acceptance alone grants no reporting authorization, and authorization does not override the acceptance, review, or verification gates.
+
+Pass `report-implementation` the established Issue, implementation scope and intended base, applicable verification and acceptance evidence, and active Review Cycle state/scope/count with useful previous findings. Set `independent review required: yes`. Reuse known context; reporting delegates the detailed reviewer assignment to `review-implementation`. Do not spawn the reviewer directly.
 
 For an issue spanning repositories, hand off every relevant repository, checkout, revision, intended base, and the acceptance evidence across them. Require that coverage in the checks, independent review, and acceptance audit before the delegate drafts or posts the Issue update. Verify the returned coverage before accepting the gate or offering a PR. If the existing gate cannot establish it, report the specific limitation as BLOCKED. Do not substitute partial reports, treat an unreviewed repository as passing, or bypass retry limits.
 
@@ -269,7 +277,7 @@ Follow this sequence, with a separate authorization before every arrow. Apply Pr
 
 `planning complete` -> `implementation` -> `report-implementation` -> `creating-pull-requests` -> `manual review and merge` -> `completion check`
 
-Apply branch setup and implementation for each required deliverable, then apply the existing whole-Issue reporting gate. Reuse successful reporting while its verified scope and revisions still apply. Reconcile after each PR operation and recommend the next actionable required work even if another PR is open. Never merge on the user's behalf unless separately and explicitly requested outside this workflow.
+Apply branch setup and implementation for each required deliverable, then use Finish implementation before the whole-Issue reporting gate. Reuse successful reporting while its verified scope and revisions still apply. Reconcile after each PR operation and recommend the next actionable required work even if another PR is open. Never merge on the user's behalf unless separately and explicitly requested outside this workflow.
 
 On `continue`, apply the completeness check and distinguish merge status from Issue closure.
 
@@ -283,7 +291,7 @@ For each child:
 2. Select the next unblocked child by dependency order, foundational value, and risk reduction.
 3. Apply Pre-implementation Assessment for the selected child before recommending its implementation, following its result handling and authorization rules. Allow the user to override the order, assessing the newly selected child before recommending or starting it.
 4. Apply Issue branch setup for that child using the verified base in each affected repository. Link new branches to the child issue and implement its scope.
-5. After all child acceptance criteria appear satisfied, recommend and then delegate one `report-implementation` gate for that child.
+5. Use Finish implementation before the child's `report-implementation` gate. Offer testing for independently meaningful child functionality. Defer optional testing that only makes sense after integration without holding up an otherwise ready child.
 6. After successful reporting, recommend and then delegate `creating-pull-requests` for each required deliverable, explicitly supplying the verified destination and base.
 7. Verify each required child PR merges into its intended base. While one PR is open, continue tracking and proposing remaining actionable requirements in the selected child. For a child with no PR requirement, verify its applicable acceptance and delivery evidence.
 
@@ -291,7 +299,7 @@ After the selected child's applicable delivery gates pass, reconstruct state and
 
 After all required child delivery is verified:
 
-1. If parent-owned implementation remains, use the existing assessment, implementation authorization, and branch setup for that scope. Apply the parent acceptance and reporting gate. For integration, run the existing integrated `report-implementation` gate against the relevant discovered default branches. Where no parent PR is required, verify parent acceptance from delivered child work and apply existing reporting as applicable.
+1. If parent-owned implementation remains, use the existing assessment, implementation authorization, and branch setup for that scope. Use Finish implementation for parent acceptance, including integrated functionality delivered entirely by children. Where no parent PR is required, verify acceptance from delivered child work. For applicable integration reporting, use the existing integrated `report-implementation` gate against the relevant discovered default branches.
 2. After applicable reporting succeeds, recommend and delegate `creating-pull-requests` for genuine parent-owned requirements only, with the verified destination, base and Issue closure context. Preserve manual review and merge.
 3. Apply the aggregate completeness and separate Issue closure checks.
 
@@ -328,6 +336,8 @@ Before issue creation, recover planning choices and confirmed requirements from 
 Before resuming implementation edits, reconstruct branch and PR relationships, apply Pre-implementation Assessment (reusing only a recoverable, clearly applicable result and any required override confirmation), then apply Issue branch setup, preserving any still-applicable explicit branch choice.
 
 Interpret `continue`, `what is next?`, or an equivalent request as authorization to reconstruct state and recommend one next phase, not to execute multiple phases automatically. Preserve a previously authorized, recoverable **active** Review Cycle and its bounded corrections; do not request another OK merely for its remaining automatic attempts. Completed and stopped cycles remain history; do not resume them or automatically restart them.
+
+Recover testing decisions, pending feedback, and evidence for the applicable implementation from conversation and status context. Apply Finish implementation to unresolved testing or evidence and use the existing footer to show the pending action. Resolve only uncertainty that affects the next safe step. A clear direction to end the testing wait resolves that wait; use Core Rule 2 separately for phase authorization.
 
 On every resume, reconcile the live PR set, including when waiting for a merge:
 
