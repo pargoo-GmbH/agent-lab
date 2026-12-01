@@ -230,7 +230,7 @@ At a logical, independently reviewable milestone, the coordinator may recommend 
 - a suggested Conventional Commit message; and
 - the next implementation stage.
 
-Do not run `report-implementation` at commit checkpoints. Resume implementation after the user reviews and commits or tells the coordinator to continue.
+Do not run `report-implementation` at commit checkpoints. After the user reviews and commits or tells the coordinator to continue, resume implementation or the interrupted delivery step as applicable.
 
 ### Finish implementation
 
@@ -278,7 +278,7 @@ Follow this sequence under the applicable authorization rules. PR preparation st
 
 `planning complete` -> `implementation` -> `report-implementation` -> `creating-pull-requests` -> `manual review and merge` -> `completion check`
 
-Apply branch setup and implementation for each required deliverable, then use Finish implementation before the whole-Issue reporting gate. Reuse successful reporting only while its verified scope, requirements, base, and implementation revisions still apply. After applicable reporting succeeds, automatically delegate PR preparation for each eligible deliverable to `creating-pull-requests`, preserving its full preview and explicit push and PR creation approval. Preparation may include unambiguous, permitted local tracking repair; it never authorizes staging, commits, push, or PR creation. Reconcile after each PR operation and recommend the next actionable required work even if another PR is open. Never merge on the user's behalf unless separately and explicitly requested outside this workflow.
+Apply branch setup and implementation for each required deliverable, then use Finish implementation before the whole-Issue reporting gate. Reuse successful reporting only while its verified scope, requirements, base, reviewed content, and evidence still apply. Committing unchanged reviewed content alone does not invalidate that evidence; material implementation changes require applicable revalidation. After applicable reporting succeeds, automatically delegate PR preparation for each eligible deliverable to `creating-pull-requests`, preserving its full preview and explicit push and PR creation approval. Preparation may include unambiguous, permitted local tracking repair; it never authorizes staging, commits, push, or PR creation. Reconcile after each PR operation and recommend the next actionable required work even if another PR is open. Never merge on the user's behalf unless separately and explicitly requested outside this workflow.
 
 On `continue`, apply the completeness check and distinguish merge status from Issue closure.
 
@@ -306,7 +306,7 @@ After all required child delivery is verified:
 
 ### Issue references for delivery PRs
 
-For every PR delegation, select the exact deliverable's verified checkout and head. Supply its verified target repository and approved base, using the discovered default for ordinary delivery. Keep explicitly requested release routing under the existing PR workflow. Preserve separate PR previews and publication approval.
+For every PR delegation, select the exact deliverable's verified checkout and head. Supply its intended deliverable scope and applicable reporting and review coverage, verified target repository, and approved base, using the discovered default for ordinary delivery. Let `creating-pull-requests` verify that the publication source covers the deliverable before an approval-ready preview. If intended changes remain uncommitted, use the existing user-owned commit workflow, then recheck coverage and evidence without repeating a successful report for unchanged reviewed content. Keep explicitly requested release routing under the existing PR workflow. Preserve separate PR previews and publication approval.
 
 Supply verified Issue references and closing intent to `creating-pull-requests`. Keep child integration PR links non-closing. For each Issue a PR would close, allow closing references only when closure on that merge is intended, applicable acceptance and reporting gates passed, and all other required PRs are verified merged, including any related child or parent integration work needed to deliver that scope. Otherwise use non-closing references and preserve discoverability across repositories. Before recommending merge, check for premature closure from PR text, commits, or GitHub associations, including links inherited from the Issue branch. Flag any conflict and recommend a separately authorized correction that preserves a non-closing reference. PR tracking does not authorize Issue closure or release actions.
 
