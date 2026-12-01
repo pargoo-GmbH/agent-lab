@@ -10,8 +10,9 @@ plugin in `plugins/strapi-editor`.
 The skill relies only on the tools' contract, not on who serves them:
 
 - `get_project_context` and `get_content_guide` with `contractVersion: 1`, plus
-  the content tools the guide names. Without `get_content_guide` the skill only
-  reads content.
+  the content tools the guide names. These are offered by pargoo Strapi projects;
+  the skill is not meant for other Strapi servers. If either tool is missing or
+  the contract does not match, the skill only reads content.
 - For images: `begin_image_upload` and `finish_image_upload`, the media folder
   tools (`media_list_folders`, `media_create_folder`, `media_get_asset`), `curl`
   and network access for it, and the original image as a local file.
