@@ -10,7 +10,7 @@ metadata:
 
 *Built by the team at [pargoo](https://www.pargoo.com/).*
 
-Guide a task into a GitHub issue and through delivery without making the user remember the workflow. Treat GitHub and Git as the durable state once an issue exists, recommend exactly one next phase, and wait for explicit authorization before starting that phase.
+Guide a task into a GitHub issue and through delivery without making the user remember the workflow. Treat GitHub and Git as the durable state once an issue exists. Coordinate the automatic transitions specified below; otherwise recommend one next phase and wait for explicit authorization.
 
 Remain a coordinator. Delegate specialized work to the existing skills named below instead of restating or reimplementing their procedures.
 
@@ -33,7 +33,7 @@ Read each direct dependency's `SKILL.md` completely immediately before using it,
 ## Core Rules
 
 1. Reconstruct before acting. Inspect available GitHub and Git state on every invocation or resume.
-2. Resolve the information needed to choose the next phase before recommending it. Request at most one independent decision or missing fact per interaction. Propose one concrete next phase and wait for authorization if not already given. Accept unambiguous user-provided decisions and authorizations without redundant confirmation, subject to existing boundaries. A generic confirmation applies only to the request it answers and does not authorize another mentioned phase or operation. Authorization of the reporting transition includes the bounded review corrections below.
+2. Resolve the information needed to choose the next phase before acting. Request at most one independent decision or missing fact per interaction. Automatically start necessary `grilling`, initial refinement preparation, and eligible PR preparation only as specified below; otherwise propose one concrete next phase and wait for authorization if not already given. Respect explicit pauses, declines, status-only requests, and the user's requested scope. Accept unambiguous user-provided decisions and authorizations without redundant confirmation, subject to existing boundaries. A generic confirmation applies only to the request it answers and does not authorize another mentioned phase or operation. Authorization of the reporting transition includes the bounded review corrections below.
 3. Treat approval as transition authorization, not evidence that known failures pass.
 4. Never repeat completed planning or reporting work on a routine resume. A separately authorized new independent review run does not authorize duplicating a successful report for unchanged implementation.
 5. Never hardcode repository names, issue numbers, branch names, or a default branch.
@@ -49,7 +49,7 @@ If unavailable, offer basic guidance or a manual handoff draft without reproduci
 
 Preserve the current phase, Issue and parent/child context, interrupted step, established decisions, authorization, and Review Cycle state/count. Apply the result without repeating the investigation. Finish handling the current question before resuming the interrupted workflow, including the next `grilling` question. If unresolved, establish whether the user wants to pause or continue independent, authorized work where safe; reuse an explicit choice already obtained by `get-help`. Keep unresolved decisions open and dependent actions blocked until the necessary decision is resolved.
 
-Preserve pending human handoffs throughout the workflow. Before offering publication, use the existing planning assessment to identify remaining independent requirements clarification or necessary Issue refinement. On every delegation, including the first, instruct `get-help` to investigate the question and prepare any handoff, but defer publication offers while either remains pending. Respect the user's pause choice; otherwise complete independent clarification through the existing authorized workflow and, when needed, follow the separately authorized `refine-issue-plan` route to record established requirements and unresolved questions in the target Issue itself. Do not gate refinement or publication on phase names or implementation readiness; do not resolve the unanswered decision merely to prepare the Issue for handoff. Once independent clarification is complete and sufficient task context is recorded in the target Issue, prioritize having `get-help`, when available, offer publication through its existing comment procedure before resuming, including separate preview approval and returning the verified comment URL after posting; phase authorization is insufficient. Do not reopen the underlying decision or seek another recommendation before offering publication. Without an Issue, preserve the unresolved question and handoff draft in conversation context until a suitable Issue becomes available and explain that nothing has been published. Do not create an Issue solely to publish the handoff. Keep the question unresolved until the required human decision is received; neither Issue creation nor handoff publication resolves it.
+Preserve pending human handoffs throughout the workflow. Before offering publication, use the existing planning assessment to identify remaining independent requirements clarification or necessary Issue refinement. On every delegation, including the first, instruct `get-help` to investigate the question and prepare any handoff, but defer publication offers while either remains pending. Respect the user's pause choice; otherwise complete independent clarification through the existing workflow and, when needed, prepare initial refinement or follow the separately authorized targeted revision route to record established requirements and unresolved questions in the target Issue itself. Issue writes still require the delegated skill's approval. Do not gate refinement or publication on phase names or implementation readiness; do not resolve the unanswered decision merely to prepare the Issue for handoff. Once independent clarification is complete and sufficient task context is recorded in the target Issue, prioritize having `get-help`, when available, offer publication through its existing comment procedure before resuming, including separate preview approval and returning the verified comment URL after posting; phase authorization is insufficient. Do not reopen the underlying decision or seek another recommendation before offering publication. Without an Issue, preserve the unresolved question and handoff draft in conversation context until a suitable Issue becomes available and explain that nothing has been published. Do not create an Issue solely to publish the handoff. Keep the question unresolved until the required human decision is received; neither Issue creation nor handoff publication resolves it.
 
 Handle review questions only after results return to the orchestrator; the reviewer remains read-only and must not publish, modify files, or delegate to the helper.
 
@@ -109,7 +109,7 @@ Treat closed or merged states that disagree with the intended route as discrepan
 
 ### Rough task or issue
 
-Recommend a `grilling` phase and wait. After authorization, delegate the session to `grilling`. When it finishes, recommend `refine-issue-plan` and wait again.
+After Issue context is established, delegate to `grilling` automatically when requirements are materially unclear. When it returns confirmed requirements, prepare initial refinement automatically. Preserve user decisions, the final requirements confirmation, and unresolved blockers; neither clarification nor confirmation authorizes Issue writes or implementation.
 
 ### Adequately planned issue
 
@@ -117,7 +117,7 @@ If the issue already contains a clear implementation brief, scope, constraints, 
 
 ### Refinement
 
-Run initial `refine-issue-plan` only once for the task or parent issue. Let it decide whether the work remains one issue or is split and own approved issue creation. Use the same skill for a separately authorized, targeted scope revision to the owning Issue. Without an existing issue, require a verified issue URL before leaving refinement. After initial refinement finishes, apply Pre-implementation Assessment for a standalone issue or follow child selection in Split Issue Route, following its result handling and implementation authorization rules.
+When requirements are sufficiently clear, automatically delegate initial preparation to `refine-issue-plan` only once for the task or parent issue. Let it decide whether the work remains one issue or is split and own the previews, approvals, and approved issue creation or updates. Use the same skill for a separately authorized, targeted scope revision to the owning Issue. Without an existing issue, require a verified issue URL before leaving refinement. After initial refinement finishes, apply Pre-implementation Assessment for a standalone issue or follow child selection in Split Issue Route, following its result handling and implementation authorization rules.
 
 Never rerun parent refinement merely because the workflow resumed or moved to a child issue.
 
@@ -259,7 +259,7 @@ Reserve the next attempt on dispatch and count a completed independent review on
 
 After authorization of the initial reporting/review transition:
 
-1. Run reporting/review as attempt `1/3`. Continue toward separately authorized PR preparation only when independent review is PASS, required verification passes, every acceptance criterion passes, and reporting succeeds.
+1. Run reporting/review as attempt `1/3`. Continue toward PR preparation only when independent review is PASS, required verification passes, every acceptance criterion passes, and reporting succeeds.
 2. For FINDINGS, independently verify each blocking defect against code/evidence before changing anything. Unresolved material disagreements require human input; do not silently dismiss them. Nonblocking recommendations alone require no corrections or re-review.
 3. Correct confirmed blocking findings within the authorized scope, then re-enter the same reporting gate with the current full implementation and concise previous findings as attempt `2/3`, and if needed `3/3`. Re-run checks affected by the fixes; reuse other evidence only when still applicable to the reviewed revision. The reporting transition authorizes these **two automatic fix-and-re-review attempts without another OK**, subject to existing security permissions and external approvals.
 4. If blocking findings remain after review `3/3`, stop automatic corrections and request a human decision. Never automatically launch a fourth review or bypass a security finding. Stop earlier for no meaningful implementation change, lack of progress, or a required technical decision. A failed required check is not PASS; correcting it does not reset the count or permit extra independent reviews.
@@ -273,11 +273,11 @@ On resume, distinguish an active cycle from completed or stopped history. Recove
 
 ## Standalone Issue Route
 
-Follow this sequence, with a separate authorization before every arrow. Apply Pre-implementation Assessment before recommending or starting implementation; the assessment is not a separately authorized phase:
+Follow this sequence under the applicable authorization rules. PR preparation starts automatically after successful applicable reporting; implementation, reporting, and PR publication retain their separate authorization gates. Apply Pre-implementation Assessment before recommending or starting implementation; the assessment is not a separately authorized phase:
 
 `planning complete` -> `implementation` -> `report-implementation` -> `creating-pull-requests` -> `manual review and merge` -> `completion check`
 
-Apply branch setup and implementation for each required deliverable, then use Finish implementation before the whole-Issue reporting gate. Reuse successful reporting while its verified scope and revisions still apply. Reconcile after each PR operation and recommend the next actionable required work even if another PR is open. Never merge on the user's behalf unless separately and explicitly requested outside this workflow.
+Apply branch setup and implementation for each required deliverable, then use Finish implementation before the whole-Issue reporting gate. Reuse successful reporting only while its verified scope, requirements, base, and implementation revisions still apply. After applicable reporting succeeds, automatically delegate PR preparation for each eligible deliverable to `creating-pull-requests`, preserving its full preview and explicit push and PR creation approval. Preparation may include unambiguous, permitted local tracking repair; it never authorizes staging, commits, push, or PR creation. Reconcile after each PR operation and recommend the next actionable required work even if another PR is open. Never merge on the user's behalf unless separately and explicitly requested outside this workflow.
 
 On `continue`, apply the completeness check and distinguish merge status from Issue closure.
 
@@ -292,7 +292,7 @@ For each child:
 3. Apply Pre-implementation Assessment for the selected child before recommending its implementation, following its result handling and authorization rules. Allow the user to override the order, assessing the newly selected child before recommending or starting it.
 4. Apply Issue branch setup for that child using the verified base in each affected repository. Link new branches to the child issue and implement its scope.
 5. Use Finish implementation before the child's `report-implementation` gate. Offer testing for independently meaningful child functionality. Defer optional testing that only makes sense after integration without holding up an otherwise ready child.
-6. After successful reporting, recommend and then delegate `creating-pull-requests` for each required deliverable, explicitly supplying the verified destination and base.
+6. After applicable reporting succeeds and its evidence remains current, automatically delegate `creating-pull-requests` preparation for each eligible deliverable, explicitly supplying the verified destination and base. Preserve the standalone route's preparation and publication boundaries.
 7. Verify each required child PR merges into its intended base. While one PR is open, continue tracking and proposing remaining actionable requirements in the selected child. For a child with no PR requirement, verify its applicable acceptance and delivery evidence.
 
 After the selected child's applicable delivery gates pass, reconstruct state and select the next unblocked child through the same assessment and authorization steps. Use verified merge and acceptance evidence for dependency readiness, even when child Issues remain Open. Do not rerun parent refinement.
@@ -300,7 +300,7 @@ After the selected child's applicable delivery gates pass, reconstruct state and
 After all required child delivery is verified:
 
 1. If parent-owned implementation remains, use the existing assessment, implementation authorization, and branch setup for that scope. Use Finish implementation for parent acceptance, including integrated functionality delivered entirely by children. Where no parent PR is required, verify acceptance from delivered child work. For applicable integration reporting, use the existing integrated `report-implementation` gate against the relevant discovered default branches.
-2. After applicable reporting succeeds, recommend and delegate `creating-pull-requests` for genuine parent-owned requirements only, with the verified destination, base and Issue closure context. Preserve manual review and merge.
+2. After applicable reporting succeeds and its evidence remains current, automatically delegate `creating-pull-requests` preparation for genuine parent-owned requirements only, with the verified destination, base and Issue closure context. Preserve the standalone route's preparation and publication boundaries and manual review and merge.
 3. Apply the aggregate completeness and separate Issue closure checks.
 
 ### Issue references for delivery PRs
@@ -335,7 +335,7 @@ Before issue creation, recover planning choices and confirmed requirements from 
 
 Before resuming implementation edits, reconstruct branch and PR relationships, apply Pre-implementation Assessment (reusing only a recoverable, clearly applicable result and any required override confirmation), then apply Issue branch setup, preserving any still-applicable explicit branch choice.
 
-Interpret `continue`, `what is next?`, or an equivalent request as authorization to reconstruct state and recommend one next phase, not to execute multiple phases automatically. Preserve a previously authorized, recoverable **active** Review Cycle and its bounded corrections; do not request another OK merely for its remaining automatic attempts. Completed and stopped cycles remain history; do not resume them or automatically restart them.
+Interpret `continue` as authorization to reconstruct state and apply the specified automatic transitions within the user's scope, not as authorization for protected operations or other phases. A status-only request such as `what is next?` permits reconstruction and a recommendation, not automatic execution. Preserve explicit pauses and declines. Preserve a previously authorized, recoverable **active** Review Cycle and its bounded corrections; do not request another OK merely for its remaining automatic attempts. Completed and stopped cycles remain history; do not resume them or automatically restart them.
 
 Recover testing decisions, pending feedback, and evidence for the applicable implementation from conversation and status context. Apply Finish implementation to unresolved testing or evidence and use the existing footer to show the pending action. Resolve only uncertainty that affects the next safe step. A clear direction to end the testing wait resolves that wait; use Core Rule 2 separately for phase authorization.
 
@@ -408,4 +408,4 @@ When using the review footer to offer remote monitoring, keep `Phase: Waiting fo
 
 In the review footer for findings evaluation, preserve the same phase and local review fields. Use `Next step: Evaluate remote review findings` and `Awaiting: User confirmation` when offering it, then `Awaiting: none` during authorized assessment. After presenting proposed corrections, use `Next step: Decide on review corrections` and `Awaiting: User decision`. If evaluation is declined, unavailable, incomplete, or retrieves no findings, no corrections are recommended, or the user declines corrections, return to manual review and merge if no other required deliverable can progress. An optional evaluation limitation alone does not block the workflow.
 
-Do not offer several equally actionable next steps. Recommend one and explain a blocker when present. During authorized automatic corrections, state the next action and `Awaiting: none`; otherwise wait for the required authorization or manual event.
+Do not offer several equally actionable next steps. Recommend one and explain a blocker when present. During an applicable automatic transition or authorized automatic corrections, state the next action and `Awaiting: none`; otherwise wait for the required authorization or manual event.
