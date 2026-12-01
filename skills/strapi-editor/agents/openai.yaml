@@ -1,0 +1,4 @@
+interface:
+  display_name: "Strapi Editor"
+  short_description: "Edit, translate and publish Strapi content through connected MCP tools"
+  default_prompt: "Use $strapi-editor to find and update this article in Strapi, then show me a preview."
