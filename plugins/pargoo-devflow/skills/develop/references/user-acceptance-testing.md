@@ -14,4 +14,4 @@ Check that the user can reach the proposed preview or testing method and that it
 
 Give the user verified links or another usable way to test, along with short steps and expected outcomes tied to the criteria. Include relevant locales and safe representative data when useful. Keep technical verification the agent can perform with the agent.
 
-Tie explicit user observations to the behavior and implementation they evaluated. After requested changes, use the affected outcomes and remaining evidence gaps to select any retest. Recheck access and implementation identity before sharing the preview again.
+Tie explicit user observations to the behavior and implementation they evaluated; do not treat untested behavior as accepted. After implementation changes, disclose relevant changes following acceptance and use affected outcomes and remaining evidence gaps to revalidate evidence, including renewed user testing when needed. Recheck access and implementation identity before sharing the preview again.

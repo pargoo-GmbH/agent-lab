@@ -234,7 +234,7 @@ Do not run `report-implementation` at commit checkpoints. After the user reviews
 
 ### Finish implementation
 
-When implementation appears complete, reuse applicable initial technical verification and run only additional checks needed for testing readiness. Leave full verification and independent review to the reporting gate.
+When implementation appears complete, reuse applicable initial verification and, before a normal UAT offer, perform proportionate initial technical and functional checks the agent can reasonably complete independently. Identify remaining evidence gaps. Leave full verification and independent review to the reporting gate.
 
 After initial verification, offer guided user acceptance testing whenever the user can meaningfully evaluate the functionality, before independent review and reporting. Honor requests to test earlier or later. When preparing an applicable offer, fulfilling an explicit testing request, or acting on feedback that needs testing guidance, read [Guided User Acceptance Testing](references/user-acceptance-testing.md) if its instructions are not already available in context.
 
@@ -242,7 +242,7 @@ If the user chooses to test, wait for feedback or explicit direction to proceed.
 
 Route requested changes through existing Implementation Authorization and, for material scope changes, Refinement and Pre-implementation Assessment. Repeat affected checks and renew the testing offer only when meaningful changes or new evidence warrant it. Reuse evidence only while it applies, including after late feedback. Preserve existing Review Cycle authorization, counters, limits, and stop conditions.
 
-Then map each acceptance criterion to available code, automated checks, or explicit manual evidence. If any criterion is incomplete, failed, or unsupported, remain in implementation and state what is missing. If all criteria appear satisfied and reporting applies, recommend it and wait unless already explicitly authorized. Acceptance alone grants no reporting authorization, and authorization does not override the acceptance, review, or verification gates.
+Then map each acceptance criterion to credible applicable evidence from code, automated checks, or explicit manual evidence. If any criterion is incomplete, failed, or unsupported, remain in implementation and state what is missing. If all criteria appear satisfied and reporting applies, recommend it and wait unless already explicitly authorized. Acceptance alone grants no reporting authorization, and authorization does not override the acceptance, review, or verification gates.
 
 Pass `report-implementation` the established Issue, implementation scope and intended base, applicable verification and acceptance evidence, and active Review Cycle state/scope/count with useful previous findings. Set `independent review required: yes`. Reuse known context; reporting delegates the detailed reviewer assignment to `review-implementation`. Do not spawn the reviewer directly.
 
