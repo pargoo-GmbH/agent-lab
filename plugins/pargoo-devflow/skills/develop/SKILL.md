@@ -132,7 +132,7 @@ Recover any previous assessment and its scope/evidence from conversation context
 
 Present each newly completed assessment, and an applicable reused result when resuming while implementation authorization is pending, as a distinct section preserving the structure defined by `who-should-do-it`. Otherwise, do not redisplay an unchanged assessment unless explicitly requested by the user. Do not flatten its table into prose or merge it with workflow recommendations or authorization questions. Keep those separate after the assessment, with the next workflow action in the existing status footer rather than inside the assessment.
 
-- **Agent-led:** Recommend implementation under the existing authorization rules. If implementation was already explicitly authorized for this scope, proceed without requesting that authorization again; otherwise, request implementation authorization and wait for the user's decision before implementation edits. The assessment itself grants none.
+- **Agent-led:** Recommend implementation under the existing authorization rules. If implementation was already explicitly authorized for this scope, proceed without requesting that authorization again; otherwise, request implementation authorization, end the current assistant turn, and wait for a subsequent user decision before entering the implementation phase. The assessment itself grants none.
 - **Developer-led:** Recommend implementation by a human developer and block agent implementation by default. Do not proactively suggest or advertise an override. If the user wants agent implementation despite this recommendation, follow Explicit Risk Override below. Do not automatically launch `get-help`, publish a comment, assign anyone, or start a developer-approval workflow.
 - **Missing prerequisites:** Preserve discovery/refinement behavior, identify the specific blocker, and reassess once resolved. Do not declare the scope implementation-ready or infer Agent-led from missing information.
 
@@ -166,7 +166,7 @@ Existing platform permissions, mandatory security restrictions, and separate aut
 
 ## Implementation Authorization
 
-Subject to Pre-implementation Assessment, an explicit `implement` instruction or confirmation of a clearly proposed implementation phase authorizes:
+A task description or request to start the workflow does not by itself authorize implementation. Subject to Pre-implementation Assessment, an explicit `implement` instruction for the applicable scope or confirmation of a clearly proposed implementation phase authorizes:
 
 - selecting or reusing the correct implementation branch;
 - creating the required remote branch and linking it to the issue when no suitable branch exists;
