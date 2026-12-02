@@ -41,6 +41,7 @@ Strapi MCP server in the same agent separately.
 | A detailed guide needed only for a particular editing task         | `skills/strapi-editor/references/<topic>.md`, linked from `SKILL.md` with when to read it |
 | A separate task with its own trigger, such as a content audit      | A sibling `skills/<skill-name>/SKILL.md`                                                  |
 | A customer's tone, terminology, content formats, fields or locales | That project's `get_project_context` and `get_content_guide`                              |
+| Mechanics of gateway tools (uploads, connect links, error fields)  | The gateway's tool descriptions and results, not this skill                               |
 
 Keep each rule in one source. Project guides describe content requirements;
 they do not override prefix selection or publication confirmation rules.
