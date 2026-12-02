@@ -116,31 +116,20 @@ If a suitable folder cannot be found, created or passed, ask for a destination;
 never upload to the library root silently. Do not move existing or shared media
 without instruction.
 
-**Flow.** Upload one image at a time, each with its own `requestId`: 8–128
-characters of `[A-Za-z0-9._:-]`, starting with a letter or digit, stable for
-that image.
-
-1. Call `begin_image_upload {requestId, fileName, alt?, caption?, name?, folderId?}`.
-   It returns a one-time link and a ready curl command.
-2. Run `curl --fail-with-body --upload-file '<local file>' '<link>'`. If the
-   sandbox blocks network access, request approval for that one command; do not
-   work around it. Do not repeat the link in replies or reports.
-3. Call `finish_image_upload {requestId}` and act on `status`:
-   - `uploaded`: use `asset.id` in the field the guide names;
-   - `waiting_for_file`: the link is still valid; send the file;
-   - `uploading`: wait a few seconds and call finish again;
-   - an error: read `code`, `message`, `outcomeUnknown` and `retryGuidance`.
-
-Reuse the same `requestId` to resume or after the link expires (call
-`begin_image_upload` again with it). Never change it to get around an earlier
-result. A curl success alone does not prove the upload; `finish_image_upload`
-decides. An uploaded asset does not save or publish the article.
+**Flow.** Upload one original image at a time through `begin_image_upload` and
+`finish_image_upload`, following their descriptions, the `next` field and
+`retryGuidance`. `finish_image_upload` decides whether the image is uploaded,
+not curl's success. If the sandbox blocks the upload command, request approval
+for that one command; do not work around it. Never repeat the upload link in
+replies or reports. Put the returned asset ID in the field the guide names; an
+uploaded asset does not save or publish the article.
 
 ## Recovery
 
 - Never retry an operation whose outcome is unknown (`outcomeUnknown`, a
   timeout, an uncertain write). Reconcile first by reading the document, folder
-  or asset, then follow `retryGuidance`.
+  or asset. Keep an upload's `requestId`; use a new one only when
+  `retryGuidance` says so.
 - After a completed upload, reuse its asset ID instead of uploading again.
 - On partial multi-image success, keep the uploaded asset IDs and report the
   failed image. Do not delete successful media or revert unrelated content.
