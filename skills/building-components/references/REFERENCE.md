@@ -137,16 +137,64 @@ export { Button } from './Button';
 export { ButtonVariant } from './types';
 ```
 
-## Optional supporting files
+## Supporting files
 
-Create these only when needed:
+This example shows supporting declarations colocated with their component:
 
-| File           | Purpose                          |
-|----------------|----------------------------------|
-| `types.ts`     | Shared types for this component  |
-| `constants.ts` | Component-specific constants     |
-| `helpers.ts`   | Component-specific helpers      |
-| `index.ts`     | Re-exports for cleaner imports   |
+```text
+product-list/
+├── ProductList.tsx
+├── constants.ts
+├── helpers.ts
+└── types.ts
+```
+
+```ts
+// constants.ts
+export const MAX_VISIBLE_PRODUCTS = 5;
+```
+
+```ts
+// helpers.ts
+import type { Product } from './types';
+
+export const calculateTotalPrice = (products: Product[]) =>
+  products.reduce((total, product) => total + product.price, 0);
+```
+
+```ts
+// types.ts
+export type Product = {
+  id: string;
+  name: string;
+  price: number;
+};
+```
+
+```tsx
+// ProductList.tsx
+import { MAX_VISIBLE_PRODUCTS } from './constants';
+import { calculateTotalPrice } from './helpers';
+import type { Product } from './types';
+
+type Props = {
+  products: Product[];
+};
+
+export const ProductList: React.FC<Props> = ({ products }) => {
+  const visibleProducts = products.slice(0, MAX_VISIBLE_PRODUCTS);
+  const totalPrice = calculateTotalPrice(products);
+
+  return (
+    <div>
+      {visibleProducts.map((product) => (
+        <p key={product.id}>{product.name}</p>
+      ))}
+      <p>Total: {totalPrice}</p>
+    </div>
+  );
+};
+```
 
 ## Custom hook placement
 

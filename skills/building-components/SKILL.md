@@ -50,6 +50,8 @@ See [references/folder-structures.md](references/folder-structures.md) for diagr
 Create a PascalCase `.tsx` file inside the folder.
 Follow the conventions in [references/REFERENCE.md](references/REFERENCE.md).
 
+Place component-specific module-level constants, helper functions, and supporting types in colocated `constants.ts`, `helpers.ts`, and `types.ts`, respectively. Keep the component's `type Props` in the component file, and keep values depending on props, state, or hooks inside the component. Create each supporting file when corresponding declarations exist; do not create empty files. Treat `index.ts` separately, following the existing component API and export conventions; internal supporting files do not themselves require a barrel.
+
 **Step 4: Add sub-components (if needed)**
 
 If the component needs sub-components, create a `components/` folder inside it.
@@ -92,7 +94,9 @@ After creating a component, verify every item:
 - [ ] Conditional JSX rendering uses `{condition ? <Element /> : null}`, never `condition && <Element />`
 
 ### Files
-- [ ] Optional helper files (`types.ts`, `constants.ts`, `helpers.ts`, `index.ts`) created only if needed
+- [ ] Component-specific module-level constants, helper functions, and supporting types are in their corresponding colocated files; no empty supporting files were created
+- [ ] `type Props` remains in the component file, and values depending on props, state, or hooks remain inside the component
+- [ ] `index.ts` follows the existing component API and export conventions
 - [ ] New custom hooks are not added to `src/hooks/` unless they are genuinely shared
 
 ### Linting
