@@ -12,8 +12,6 @@ metadata:
 
 ## Workflow
 
-Follow explicit project-specific component conventions when they conflict with these shared conventions.
-
 Copy this checklist and track progress:
 
 ```
