@@ -234,7 +234,7 @@ Do not run `report-implementation` at commit checkpoints. After the user reviews
 
 ### Finish implementation
 
-When implementation appears complete, reuse applicable initial verification and, before a normal UAT offer, perform proportionate initial technical and functional checks the agent can reasonably complete independently. Identify remaining evidence gaps. Leave full verification and independent review to the reporting gate.
+When implementation appears complete, reuse applicable initial verification and, before a normal UAT offer, complete all known, necessary initial technical and functional checks the agent can reasonably perform independently. Do not defer such checks until after user acceptance. Identify remaining evidence gaps and their blockers. Leave full verification and independent review to the reporting gate.
 
 After initial verification, offer guided user acceptance testing whenever the user can meaningfully evaluate the functionality, before independent review and reporting. Honor requests to test earlier or later. When preparing an applicable offer, fulfilling an explicit testing request, or acting on feedback that needs testing guidance, read [Guided User Acceptance Testing](references/user-acceptance-testing.md) if its instructions are not already available in context.
 
