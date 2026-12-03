@@ -234,9 +234,9 @@ Do not run `report-implementation` at commit checkpoints. After the user reviews
 
 ### Finish implementation
 
-When implementation appears complete, reuse applicable initial verification and, before a normal UAT offer, complete all known, necessary initial technical and functional checks the agent can reasonably perform independently. Do not defer such checks until after user acceptance. Identify remaining evidence gaps and their blockers. Leave full verification and independent review to the reporting gate.
+When implementation appears complete, reuse applicable initial verification. Before a normal UAT offer, assess remaining known, necessary initial technical and functional checks against available tools, capabilities, and existing permissions. If any such checks remain that the agent can reasonably perform independently, continue verification instead of offering UAT. Otherwise, identify remaining evidence gaps, their concrete blockers, and any necessary human assistance, then offer guided user acceptance testing whenever the user can meaningfully evaluate the functionality, before independent review and reporting. Leave full verification and independent review to the reporting gate.
 
-After initial verification, offer guided user acceptance testing whenever the user can meaningfully evaluate the functionality, before independent review and reporting. Honor requests to test earlier or later. When preparing an applicable offer, fulfilling an explicit testing request, or acting on feedback that needs testing guidance, read [Guided User Acceptance Testing](references/user-acceptance-testing.md) if its instructions are not already available in context.
+Honor requests to test earlier or later. When preparing an applicable offer, fulfilling an explicit testing request, or acting on feedback that needs testing guidance, read [Guided User Acceptance Testing](references/user-acceptance-testing.md) if its instructions are not already available in context.
 
 If the user chooses to test, wait for feedback or explicit direction to proceed. Reuse applicable acceptance, decline, or direction to proceed without repeating the offer or the decision. Declined, deferred, interrupted, or unavailable optional testing neither proves acceptance nor fails technical verification. Apply Core Rule 2 when deciding what to ask next.
 
