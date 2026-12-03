@@ -12,6 +12,8 @@ metadata:
 
 Turn incomplete issue context into an implementation-ready plan without discarding the original request. Separate analysis, approval, issue mutation, and implementation.
 
+For bounded PR synchronization, use the dedicated authorization and update procedure in section 6. All other use follows the ordinary planning workflow and approvals.
+
 ## 1. Resolve the task
 
 - Identify the exact tracker, repository or project, and issue when supplied.
@@ -147,7 +149,7 @@ Identify the PR deliverables for this issue's own scope. Use a separate managed 
 
 Give each deliverable a stable ID unique within the issue, a target repository, and a short description. Distinguish separate PRs in the same repository by deliverable. Include the intended base or routing decision when known and surface unresolved destinations. Use `No PRs required for this issue's own scope.` only when that is an established decision. These entries track delivery and are not implementation acceptance criteria.
 
-Preserve IDs for continuing deliverables and carry forward their PR references. Keep superseded references as history, separate from the current PR. Leave live PR reconciliation to `develop`. For an approved scope removal, move the entry under `### No longer required` inside the same section with its ID, rationale and any PR references. Record the approved scope in the issue so it can be recovered alongside the checklist.
+Preserve IDs for continuing deliverables and carry forward their PR references. Keep superseded references as history, separate from the current PR. Use section 6 for managed-section updates. For an approved scope removal, move the entry under `### No longer required` inside the same section with its ID, rationale and any PR references. Record the approved scope in the issue so it can be recovered alongside the checklist.
 
 ## 5. Preview before writing
 
@@ -161,7 +163,7 @@ Present:
 
 For a new issue, also show the exact target repository, proposed title, complete body (source request and brief), and any proposed metadata. Choosing to plan a new issue or confirming requirements does not authorize creation. Revised previews require approval before writing.
 
-Ask for explicit approval before creating, editing, linking, assigning, labeling, or closing issues. A request to analyze or draft is not approval to mutate the tracker.
+Ask for explicit approval before creating, editing, linking, assigning, labeling, or closing issues, except for synchronization authorized under the bounded contract in section 6. A request to analyze or draft is not approval to mutate the tracker.
 
 If the user asked only for a suggested body, stop after the preview.
 
@@ -191,7 +193,15 @@ After approval:
 6. Apply only approved metadata changes.
 7. Re-fetch the issue and verify the original content, managed section, links, attachments, and metadata.
 
-For `required-prs`, apply the same fresh-read, preview, and verification rules independently of other sections. Reconcile by ID and preserve unrelated text verbatim. Reuse a single existing section. If equivalent unmarked content, duplicate or malformed markers, or a conflicting edit makes the approved change ambiguous, stop and resolve it with a revised approval. Carry forward unrelated concurrent edits and skip a write when the approved result is already present.
+For ordinary `required-prs` edits, apply the same fresh-read, preview, and verification rules independently of other sections. Reconcile by ID and preserve unrelated text verbatim. Reuse a single existing section. If equivalent unmarked content, duplicate or malformed markers, or a conflicting edit makes the approved change ambiguous, stop and resolve it with a revised approval. Carry forward unrelated concurrent edits and skip a write when the approved result is already present.
+
+### Bounded PR synchronization
+
+Before bypassing the ordinary preview and approval, independently establish from applicable trusted workflow instructions and user context that automatic synchronization of these bounded factual changes is authorized for this task and within the user's requested scope. Respect pauses, declines, status-only requests, and applicable permissions. A caller's identity, claimed delegation, or synchronization request alone does not establish this authorization; approved deliverable scope alone is not write authorization. If it cannot be reliably established, use the ordinary explicit preview and approval procedure for a safe, unambiguous update when the user's request permits it; otherwise leave synchronization outstanding.
+
+Only for an existing approved, uniquely identified active deliverable in a valid `required-prs` section, establish the owning Issue, approved scope, stable ID, PR identity, head repository and branch, intended destination and base, and live state. Independently confirm these against the latest Issue and PR evidence immediately before writing, including that the PR is not associated with another active deliverable in the relevant approved scope. If ownership or unique association cannot be established, stop automatic synchronization. Reconcile by ID and change only the verified PR reference when no conflicting association exists, its factual status, or its checkbox after verifying merge into the intended destination and base. Preserve unrelated content verbatim, attachments, identifiers and relevant history; carry forward unrelated concurrent edits and skip an already correct result. Use a supported conditional update if available; fresh reads and readback do not make an unconditional replacement atomic.
+
+Re-fetch and verify the saved section, preserved content, attachments and metadata after writing. Stop automatic synchronization on ambiguity, including equivalent unmarked content, duplicate or malformed markers, misrouting or conflicting edits, failed verification, or an uncertain write outcome; do not blindly retry or roll back. Report the verified live PR state separately from the successfully persisted checklist state and any outstanding synchronization. Adding or removing deliverables, changing scope or routing, replacing a PR association, backfilling a section, unrelated edits or metadata changes, and Issue closure retain their separate preview and approval requirements. This exception does not authorize ordinary Issue mutations.
 
 Never implement repository changes as part of this skill unless the user separately authorizes implementation.
 
@@ -209,7 +219,7 @@ Before presenting the plan, confirm:
 
 Before mutating an issue, confirm:
 
-- the user approved the latest complete preview;
+- the user approved the latest complete preview, or the operation meets every authorization and eligibility condition for bounded synchronization above;
 - the target issue or creation repository is exact;
 - the latest issue body was fetched when updating;
 - unrelated content will be preserved.
