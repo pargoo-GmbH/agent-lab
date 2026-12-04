@@ -10,7 +10,7 @@ metadata:
 
 *Built by the team at [pargoo](https://www.pargoo.com/).*
 
-Use this skill once the current issue or subissue appears fully implemented. Verify every acceptance criterion and the complete branch before reporting its outcomes on the relevant GitHub issue. The usual moment is after implementation and before opening a PR. Do not use it for incremental commits or partial milestones. A failed gate may be re-entered after corrections within the same scope; never duplicate a successful report for an unchanged implementation.
+Use this skill once the current issue or subissue appears fully implemented. Verify every acceptance criterion and the complete branch before reporting its outcomes on the relevant GitHub issue. The usual moment is after implementation and before opening a PR. Do not use it for incremental commits or partial milestones. A stopped gate may be continued after an explicit decision to accept specific eligible findings or known acceptance deviations, or re-entered after corrections within the same scope; never duplicate a successful report for an unchanged implementation.
 
 Default to adding a new issue comment so the issue body can keep its original request, proposal, and planning flow intact. Only replace or edit the issue body when the user explicitly asks for a body rewrite.
 
@@ -49,10 +49,10 @@ gh issue view <number> --repo <owner/repo> --json title,body,url
    - Include verification only from commands that actually ran or from explicit user-provided results.
 
 4. **Run the required verification gate**
-   - Prefer `review-implementation` when it is available. This skill owns that invocation: call it exactly once per reporting attempt, and callers must not run it as a duplicate pre-step.
+   - Prefer `review-implementation` when it is available. This skill owns that invocation: call it exactly once per reporting attempt, and callers must not run it as a duplicate pre-step. When continuing the same attempt after explicit acceptance of specific eligible findings or known acceptance deviations, reuse applicable completed review and verification evidence for unchanged scope, requirements, base, and reviewed content; do not invoke another review solely to obtain PASS.
    - Preserve established task context, verification evidence, and useful prior findings when delegating to `review-implementation`; it prepares the detailed reviewer assignment. Independent review remains required on the `develop` route or when otherwise mandated.
-   - When `review-implementation` is available, use it to review the complete branch against the resolved intended base and run the repository's verification gate. Do not run duplicate checks or a second reviewer here.
-   - If independent review is required and the skill or independent subagent execution is unavailable, return BLOCKED; the direct gate below is not a substitute. It remains available only for standalone reporting without an independent-review requirement, and must disclose that independent review was not performed.
+   - Unless continuing with applicable completed evidence as above, when `review-implementation` is available, use it to review the complete branch against the resolved intended base and run the repository's verification gate. Do not run duplicate checks or a second reviewer here.
+   - If independent review is required and applicable completed independent review evidence is unavailable and the skill or independent subagent execution is unavailable, return BLOCKED; the direct gate below is not a substitute. It remains available only for standalone reporting without an independent-review requirement, and must disclose that independent review was not performed.
    - When `review-implementation` is unavailable, keep this skill standalone by running the base gate directly:
      - Inspect the complete committed branch diff against the intended base using merge-base semantics, plus staged, unstaged, and untracked changes.
      - Review the implementation for behavioral defects, regressions, integration mistakes, security or privacy risks, generated-file misuse, and missing or incorrect tests.
@@ -61,8 +61,8 @@ gh issue view <number> --repo <owner/repo> --json title,body,url
    - Do not require another skill for the direct gate. Use available area-specific skills when helpful, but their absence must not block this workflow.
    - Determine the exact commands from project docs, `package.json`, existing scripts, or explicit user instructions.
    - Prefer full repository checks. Use scoped checks only when the user requested scoped verification, the repository convention supports scoped checks, or the full suite is clearly impractical for the current change; state the scope plainly.
-   - When using `review-implementation`, continue only with `Verification status: pass`, `Review status: pass`, and `Independent review: PASS`. Treat fail/findings/blocked or an incomplete reviewer result as a stop condition; nonblocking recommendations alone may accompany PASS.
-   - When running the direct gate, treat failed or blocked required checks and blocking review findings as stop conditions.
+   - When using `review-implementation`, require `Verification status: pass` and a complete review result. Continue with `Review status: pass` and `Independent review: PASS`, or with a completed independent FINDINGS result only when the developer explicitly accepts each remaining blocking finding and it is eligible under applicable safety and authorization rules. Treat blocked or incomplete results and unaccepted blocking findings as stop conditions; nonblocking recommendations alone may accompany PASS.
+   - When running the direct gate, treat failed or blocked required checks and unaccepted blocking review findings as stop conditions. Apply the same explicit acceptance rule to eligible findings.
    - If a required command is unavailable or unclear, stop before drafting and report the missing check plus the project context used to look for it.
    - If any required check fails, stop before drafting and do not update GitHub. Report:
      - the failed command
@@ -76,15 +76,15 @@ gh issue view <number> --repo <owner/repo> --json title,body,url
    - Map every extracted criterion to concrete evidence from the implementation, automated tests, passed verification, or explicit manual acceptance.
    - Mark a criterion passed only when its evidence demonstrates the requested behavior. File existence or code presence alone is insufficient when the criterion describes runtime behavior.
    - Use explicit user confirmation only as evidence for genuinely manual or subjective acceptance. It cannot override a known test failure, review finding, or contradictory repository evidence.
-   - If any criterion is failed, incomplete, ambiguous, or unverified, stop before drafting and do not update GitHub. List each gap and the shortest next step.
-   - Continue only when every criterion passes and the selected verification path has passing verification with no blocking findings.
+   - If a criterion has a known deviation, continue only if the developer explicitly accepts that specific deviation and it is eligible under applicable safety and authorization rules. Acceptance is a decision to proceed, not evidence or a pass; reuse it only while the deviation, scope, requirements, base, and reviewed content remain applicable. If a criterion is ambiguous or unverified, or its deviation is unaccepted or ineligible, stop before drafting and list each gap and the shortest next step.
+   - Continue only when required verification passes, the review is complete, and every criterion and blocking finding is either satisfied or specifically accepted as an eligible deviation. Never waive required checks, security restrictions, or other required approvals.
 
 6. **Prepare an implementation update comment**
    - Draft a comment using the template below.
    - Do not replace the existing issue body by default.
    - Treat the issue body as source context that may contain the original request, proposal, Figma links, acceptance criteria, and planning history.
    - Do not duplicate the same item across sections.
-   - Do not invent requirements, verification, or implementation details.
+   - Do not invent requirements, verification, or implementation details. Record actual review and verification results, unmet criteria, remaining findings, and the developer's explicit acceptance decisions; never mark accepted deviations as passed.
    - Generate a short descriptive first heading for the update instead of always using the generic `## Implementation Update`.
    - Prefer a short feature or area title such as `## Regattas Year Resolution Update`.
    - Infer that heading from the dominant feature area in the issue title, acceptance criteria, or touched files.
@@ -123,7 +123,7 @@ Use this structure for the comment unless the existing issue discussion has a cl
 ## Acceptance Criteria
 
 - [x] Criterion in concise form — evidence from behavior, test, or explicit manual acceptance.
-- [x] Criterion in concise form — evidence from behavior, test, or explicit manual acceptance.
+- [ ] Criterion with a known deviation — actual result and developer's explicit acceptance.
 
 ## Main Implementation
 
@@ -161,7 +161,7 @@ Heading examples:
 
 ## Output
 
-Preserve the structured gate result, including scope, verification evidence, statuses, and separated blocking findings/nonblocking notes. Return it to the actual caller: the user when invoked directly, or the calling skill otherwise. Acceptance gaps still stop completion after reviewer PASS. Do not fix code or manage retries. When called by `develop`, return evidence for that caller to update its active Review Cycle; do not initialize, reset, or increment the counter here. A standalone call neither inherits nor increments any previous orchestrator cycle and does not invoke the orchestrator or start its automatic correction loop.
+Preserve the structured gate result, including scope, verification evidence, statuses, and separated blocking findings/nonblocking notes. Return it to the actual caller: the user when invoked directly, or the calling skill otherwise. Unaccepted or ineligible acceptance gaps still stop completion after reviewer PASS; preserve accepted deviations and actual review results in the returned evidence. Do not fix code or manage retries. When called by `develop`, return evidence for that caller to update its active Review Cycle; do not initialize, reset, or increment the counter here. A standalone call neither inherits nor increments any previous orchestrator cycle and does not invoke the orchestrator or start its automatic correction loop.
 
 If any completion gate fails or is blocked before commenting, always respond with:
 
@@ -180,7 +180,7 @@ Keep the final response concise. If the comment update fails, do not claim succe
 
 ## Section Guidance
 
-- **Acceptance Criteria**: Include every criterion from the issue and concise supporting evidence. Use only checked items because the workflow must stop before drafting when any criterion is not proven.
+- **Acceptance Criteria**: Include every criterion from the issue and concise supporting evidence. Use checked items only for proven criteria; use unchecked items for explicitly accepted eligible deviations, stating the actual result and decision.
 - **Main Implementation**: Use checkbox list items and map them to issue requirements or completed tasks when available.
 - **Supporting Work**: Include completed adjacent work such as created or updated skills, documentation or requirements updates, cleanup, examples removed, or adjacent refactors. Keep descriptions short and clear.
 - **Review Notes**: Use unchecked checkbox items for reviewer-facing warnings, known lint warnings, open decisions, follow-ups, scope checks, or items that should be handled separately. Keep the tone factual and neutral.
@@ -202,7 +202,7 @@ Keep the final response concise. If the comment update fails, do not claim succe
 - Do not replace the issue body unless the user explicitly asks for a body rewrite.
 - Do not update a GitHub issue without confirming the prepared comment with the user first, unless the user already gave a direct command to update the issue.
 - Do not draft, preview, or post the issue comment when required lint, typecheck, or tests fail.
-- Do not draft, preview, or post the issue comment unless every acceptance criterion is explicitly accounted for and passed.
+- Do not draft, preview, or post the issue comment unless every acceptance criterion is explicitly accounted for and either passed or has a specifically accepted eligible known deviation.
 - Do not run this workflow after each commit or for partially completed implementation.
 - Do not claim unchecked work as complete.
 - Do not paste long raw diffs into issue comments or the issue body.

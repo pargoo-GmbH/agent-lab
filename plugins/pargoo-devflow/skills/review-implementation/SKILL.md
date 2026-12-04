@@ -100,7 +100,7 @@ Reviewer: <selected role and thread ID when observable, or launch blocker>
 
 Omit `Findings` only when the user asked for verification-only output. When all checks pass and no findings are found, write `No findings found.` instead of leaving the section empty.
 
-Independent review outcomes: PASS means the required scope was inspected and no blocking findings remain (nonblocking notes may remain); FINDINGS means actionable blocking issues require resolution; BLOCKED means review could not reliably complete. PASS is not a guarantee of defect-free software. Map these to the existing lowercase review status, keeping project verification separate. The completion gate needs both verification pass and independent PASS. A required check failing is verification fail; a required check unavailable is blocked; optional checks not performed are disclosed without automatically blocking. If checks stop the workflow before spawn, mark independent review not performed, never PASS.
+Independent review outcomes: PASS means the required scope was inspected and no blocking findings remain (nonblocking notes may remain); FINDINGS means actionable blocking issues require resolution; BLOCKED means review could not reliably complete. PASS is not a guarantee of defect-free software. Map these to the existing lowercase review status, keeping project verification separate. The normal completion gate needs both verification pass and independent PASS; a downstream workflow may handle specifically accepted eligible findings under its own rules without changing this result. A required check failing is verification fail; a required check unavailable is blocked; optional checks not performed are disclosed without automatically blocking. If checks stop the workflow before spawn, mark independent review not performed, never PASS.
 
 ## Failure Handling
 
@@ -128,5 +128,5 @@ Use the same blocked result when the intended base or complete branch diff canno
 
 - Other workflows may use this skill as a verification gate. Return results to the actual caller without invoking `develop` or starting automatic corrections.
 - `develop` alone initializes and tracks its active Review Cycle from the returned evidence. Do not initialize, reset, or increment its counter here. A standalone review neither inherits nor increments any previous orchestrator cycle.
-- If a downstream workflow needs a completion signal, continue only when verification status is `pass`, review status is `pass`, and independent review is `PASS`. Verification-only output is not implementation approval.
+- A normal passing completion signal requires verification status `pass`, review status `pass`, and independent review `PASS`. A downstream workflow may handle specifically accepted eligible findings under its own rules while preserving the actual result. Verification-only output is not implementation approval.
 - Treat review findings as blockers when they show the implementation is incomplete, unsafe, or behaviorally wrong. Record nonblocking findings as review notes when appropriate.
