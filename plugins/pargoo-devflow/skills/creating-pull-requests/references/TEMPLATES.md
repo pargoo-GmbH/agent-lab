@@ -50,6 +50,7 @@ Current upstream: <remote/branch or none>
 Push destination repository/remote: <repository identity and remote>
 Push destination branch: <branch>
 Planned publication: <push needed or already published>
+PR status: <Ready for review or Draft>
 PR base branch: <base>
 Linked issues: <references or N/A>
 Closing issues: <references or N/A>
@@ -66,6 +67,7 @@ Title: <title>
 Link: [PR #<number>](<pr-url>)
 Base branch: <base>
 Head branch: <head>
+PR status: <verified status>
 ```
 
 ## Fallback template
@@ -78,6 +80,7 @@ I couldn't create the PR automatically, so here is everything needed to open it 
 Title: <title>
 Base branch: <base>
 Head branch: <head>
+PR status: <approved status>
 PR creation link: <host-specific-url or N/A>
 
 Body:

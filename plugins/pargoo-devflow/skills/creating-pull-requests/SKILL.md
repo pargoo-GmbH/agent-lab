@@ -113,10 +113,13 @@ Build the PR body using the team template from [references/TEMPLATES.md](referen
 
 ### Step 5: Show preview and wait
 
+Propose a PR ready for review unless the user requests Draft, subject to applicable higher-priority instructions.
+
 Before any push or PR creation, show:
 
 - proposed PR title
 - proposed PR body
+- proposed PR status
 - local source branch and commit
 - current upstream, or `none`
 - push destination repository/remote and branch
@@ -124,7 +127,7 @@ Before any push or PR creation, show:
 - separate PR base branch
 - linked issue and closing references
 
-Use the preview template from [references/TEMPLATES.md](references/TEMPLATES.md), then stop and wait for approval.
+Use the preview template from [references/TEMPLATES.md](references/TEMPLATES.md), request approval for the proposed publication including its PR status, then stop and wait.
 
 ### Step 6: Push and open PR, or provide fallback handoff
 
@@ -134,7 +137,8 @@ After approval:
 - If needed, push using an explicit verified source-to-destination mapping supported by the available tool. For ordinary feature branches, map the selected local branch to its same-named branch in the intended repository, independently of upstream or implicit push defaults. Do not include unapproved refs or history rewrites.
 - Verify that the live intended remote branch's head SHA equals the approved source commit SHA, and that the local branch tracks that same-named branch in the correct repository. Repair local tracking only when unambiguous and permitted. Apply these checks even if no push was needed.
 - If the remote head differs, investigate and re-evaluate the actual PR diff; obtain renewed approval for material changes. Commit containment alone is insufficient. Report publication or tracking verification failures and stop before PR creation until the remote head and changes are verified against approval, rather than claiming publication succeeded.
-- Create the PR with the approved title, body, head repository/branch, and separate base. Do not change the PR base to match the push destination.
+- Create the PR with the approved title, body, status, head repository/branch, and separate base, using the selected tool's supported mechanism. Do not change the PR base to match the push destination.
+- Verify the resulting PR status and report any mismatch or inability to verify it. Do not change the status without authorization.
 
 Use GitHub tooling when available. For example, after verifying the source, remote's effective push destination, and operation, Git CLI can publish with an explicit refspec and set tracking:
 
