@@ -128,6 +128,8 @@ To create a PR automatically, use configured PR-host tooling such as:
 gh pr create --base "<base>" --title "<title>" --body-file <temp-file>
 ```
 
+Adapt the selected tool's options to create the approved PR status.
+
 If that tooling is unavailable, fall back to a host-specific PR-creation handoff.
 
 ## Host-specific handoff
