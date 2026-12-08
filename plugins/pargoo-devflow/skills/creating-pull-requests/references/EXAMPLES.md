@@ -9,7 +9,7 @@ Expected behavior:
 - inspect the branch and diff
 - infer the main branch outcome
 - classify changes into `Features` and `Fixes`
-- draft title and body
+- prepare title and body
 - show preview and wait for approval
 
 ## Example 2: Task-linked PR
