@@ -113,13 +113,11 @@ Build the PR body using the team template from [references/TEMPLATES.md](referen
 
 ### Step 5: Show preview and wait
 
-Default to creating a regular, non-draft PR. Create a draft PR only when explicitly requested by the user.
-
 Before any push or PR creation, show:
 
 - proposed PR title
 - proposed PR body
-- proposed PR status
+- proposed PR status, or that it is to be selected
 - local source branch and commit
 - current upstream, or `none`
 - push destination repository/remote and branch
@@ -127,7 +125,7 @@ Before any push or PR creation, show:
 - separate PR base branch
 - linked issue and closing references
 
-Use the preview template from [references/TEMPLATES.md](references/TEMPLATES.md), explicitly identify the proposed PR status in the publication approval question, then stop and wait.
+Use the preview template from [references/TEMPLATES.md](references/TEMPLATES.md). If the user has already explicitly specified the PR type, include it in the preview and request publication approval, identifying the type in the question. Otherwise, ask whether to create a regular or draft PR, making clear that the selection authorizes the presented publication operation. Stop and wait. An unambiguous selection approves that operation with the selected type; do not require another confirmation. If approval is ambiguous and no type has been selected, clarify only the missing decision before proceeding.
 
 ### Step 6: Push and open PR, or provide fallback handoff
 

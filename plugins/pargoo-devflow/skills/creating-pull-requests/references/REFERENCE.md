@@ -134,4 +134,4 @@ If that tooling is unavailable, fall back to a host-specific PR-creation handoff
 
 ## Host-specific handoff
 
-Use GitHub's create-PR URL when available. Otherwise provide the title, base branch, head branch, and approved body for manual creation.
+Use GitHub's create-PR URL when available. Otherwise provide the title, base branch, head branch, approved PR status, and approved body for manual creation.

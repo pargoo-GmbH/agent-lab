@@ -50,7 +50,7 @@ Current upstream: <remote/branch or none>
 Push destination repository/remote: <repository identity and remote>
 Push destination branch: <branch>
 Planned publication: <push needed or already published>
-PR status: <Ready for review or Draft>
+PR status: <Ready for review, Draft, or to be selected>
 PR base branch: <base>
 Linked issues: <references or N/A>
 Closing issues: <references or N/A>
