@@ -113,6 +113,8 @@ Build the PR body using the team template from [references/TEMPLATES.md](referen
 
 ### Step 5: Show preview and wait
 
+When asking the user to select the PR type, recommend a regular, non-draft PR.
+
 Before any push or PR creation, show:
 
 - proposed PR title
