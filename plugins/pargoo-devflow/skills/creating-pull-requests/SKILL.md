@@ -1,6 +1,6 @@
 ---
 name: creating-pull-requests
-description: Prepare, preview, and open pull requests using the team's Features/Fixes template, correct base-branch routing, linked GitHub issues, and an approval checkpoint before any push or PR creation. Use when the user asks to create, draft, preview, or open a pull request, including child-issue PRs into a parent integration branch, normal PRs into the discovered default branch, and explicitly requested release PRs.
+description: Prepare, preview, and open pull requests using the team's Features/Fixes template, correct base-branch routing, linked GitHub issues, and an approval checkpoint before any push or PR creation. Use when the user asks to prepare, preview, or create a regular or draft pull request, or open a pull request, including child-issue PRs into a parent integration branch, normal PRs into the discovered default branch, and explicitly requested release PRs.
 metadata:
   author: "pargoo GmbH"
   website: "https://www.pargoo.com/"
@@ -14,7 +14,7 @@ Prepare a PR from the current branch, show a preview, and open it only after exp
 
 ## Rules
 
-- Inspect the real branch changes before drafting the PR.
+- Inspect the real branch changes before preparing the PR title and body.
 - Always show the title and body preview before pushing or opening the PR.
 - Never push or create a PR without explicit approval.
 - If `Features` or `Fixes` has no real items, write `N/A`.
@@ -33,7 +33,7 @@ PR Progress:
 - [ ] Step 1: Inspect branch and choose base
 - [ ] Step 2: Identify branch story and issues
 - [ ] Step 3: Classify items into Features and Fixes
-- [ ] Step 4: Draft title and PR body
+- [ ] Step 4: Prepare title and PR body
 - [ ] Step 5: Show preview and wait for approval
 - [ ] Step 6: Push and open PR, or provide fallback handoff
 ```
@@ -99,7 +99,7 @@ Do not force refactors or maintenance work into either section unless they are t
 
 Classification and bullet patterns: see [references/REFERENCE.md](references/REFERENCE.md)
 
-### Step 4: Draft title and body
+### Step 4: Prepare title and body
 
 Title priority:
 
@@ -113,10 +113,13 @@ Build the PR body using the team template from [references/TEMPLATES.md](referen
 
 ### Step 5: Show preview and wait
 
+When asking the user to select the PR type, recommend a regular, non-draft PR.
+
 Before any push or PR creation, show:
 
 - proposed PR title
 - proposed PR body
+- proposed PR status, or that it is to be selected
 - local source branch and commit
 - current upstream, or `none`
 - push destination repository/remote and branch
@@ -124,7 +127,7 @@ Before any push or PR creation, show:
 - separate PR base branch
 - linked issue and closing references
 
-Use the preview template from [references/TEMPLATES.md](references/TEMPLATES.md), then stop and wait for approval.
+Use the preview template from [references/TEMPLATES.md](references/TEMPLATES.md). If the user has already explicitly specified the PR type, include it in the preview and request publication approval, identifying the type in the question. Otherwise, ask whether to create a regular or draft PR, making clear that the selection authorizes the presented publication operation. Stop and wait. An unambiguous selection approves that operation with the selected type; do not require another confirmation. If approval is ambiguous and no type has been selected, clarify only the missing decision before proceeding.
 
 ### Step 6: Push and open PR, or provide fallback handoff
 
@@ -134,7 +137,8 @@ After approval:
 - If needed, push using an explicit verified source-to-destination mapping supported by the available tool. For ordinary feature branches, map the selected local branch to its same-named branch in the intended repository, independently of upstream or implicit push defaults. Do not include unapproved refs or history rewrites.
 - Verify that the live intended remote branch's head SHA equals the approved source commit SHA, and that the local branch tracks that same-named branch in the correct repository. Repair local tracking only when unambiguous and permitted. Apply these checks even if no push was needed.
 - If the remote head differs, investigate and re-evaluate the actual PR diff; obtain renewed approval for material changes. Commit containment alone is insufficient. Report publication or tracking verification failures and stop before PR creation until the remote head and changes are verified against approval, rather than claiming publication succeeded.
-- Create the PR with the approved title, body, head repository/branch, and separate base. Do not change the PR base to match the push destination.
+- Create the PR with the approved title, body, status, head repository/branch, and separate base, using the selected tool's supported mechanism. Do not change the PR base to match the push destination.
+- Verify the resulting PR status. If it differs from the approved status or cannot be verified, report the PR identity and discrepancy without presenting the approved publication as successfully completed. Do not change the status without authorization.
 
 Use GitHub tooling when available. For example, after verifying the source, remote's effective push destination, and operation, Git CLI can publish with an explicit refspec and set tracking:
 
