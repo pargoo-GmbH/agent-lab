@@ -113,7 +113,7 @@ Build the PR body using the team template from [references/TEMPLATES.md](referen
 
 ### Step 5: Show preview and wait
 
-Propose a PR ready for review unless the user requests Draft, subject to applicable higher-priority instructions.
+Default to creating a regular, non-draft PR. Create a draft PR only when explicitly requested by the user.
 
 Before any push or PR creation, show:
 
