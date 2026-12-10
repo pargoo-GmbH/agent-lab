@@ -1,0 +1,12 @@
+{
+  "name": "pargoo-devflow",
+  "version": "0.13.0",
+  "description": "A reusable AI-assisted development plugin that guides coding agents from task descriptions or GitHub issues through planning, implementation, validation, review, and pull-request preparation using project-specific context and tools.",
+  "author": {
+    "name": "pargoo GmbH",
+    "url": "https://github.com/pargoo-GmbH"
+  },
+  "homepage": "https://www.pargoo.com/",
+  "repository": "https://github.com/pargoo-GmbH/agent-lab",
+  "keywords": ["development", "github", "workflow", "pull-requests", "code-review"]
+}

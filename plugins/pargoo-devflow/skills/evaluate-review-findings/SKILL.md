@@ -28,7 +28,7 @@ For each actionable finding:
 
 1. Identify its precise technical claim and proposed correction. Inspect the relevant implementation at the current PR head, verifying the revision of any local evidence rather than assuming the checkout matches.
 2. Establish whether the problem exists through read-only reproduction or specific code evidence. Separate demonstrated behavior from assumptions and missing evidence.
-3. Compare the claim and correction with Issue requirements, acceptance criteria, agreed scope, applicable `AGENTS.md`, project documentation, architecture conventions, and relevant local skills. Treat documentation as evidence, not an infallible authority; explain material conflicts with code or requirements.
+3. Compare the claim and correction with Issue requirements, acceptance criteria, agreed scope, applicable `AGENTS.md` or `CLAUDE.md`, project documentation, architecture conventions, and relevant local skills. Treat documentation as evidence, not an infallible authority; explain material conflicts with code or requirements.
 4. Weigh the impact of leaving the behavior unchanged against the proposed correction, including regressions, complexity, and unrelated refactoring. Recommend a narrower correction when warranted by the evidence.
 
 Use one classification per finding and record severity separately:

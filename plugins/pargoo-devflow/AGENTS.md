@@ -2,7 +2,7 @@
 
 ## Versioning
 
-Follow [Semantic Versioning](https://semver.org/) for `plugin.json`.
+Follow [Semantic Versioning](https://semver.org/) for `plugin.json`. Keep `.claude-plugin/plugin.json` (Claude Code manifest) at the same version.
 
 When preparing changes to this plugin for release, increment its version:
 
