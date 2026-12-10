@@ -66,7 +66,7 @@ State the verdict first and explain the decisive reasons.
 ### If splitting is warranted
 
 - If no parent exists, preview a parent issue containing the source request and a brief with the confirmed goal, scope, and acceptance criteria. Obtain approval, create and verify it using section 6, then delegate decomposition. This establishes the parent without duplicating the child-planning workflow.
-- Use `$split-issue-into-subissues` when it is available and follow its approval and preservation workflow.
+- Use `split-issue-into-subissues` when it is available and follow its approval and preservation workflow.
 - Pass the inspected issue context, current-state audit, confirmed decisions, and unresolved questions into that workflow.
 - Do not duplicate its full decomposition workflow here.
 - If the skill is unavailable, provide the split recommendation and ask the user to make it available or authorize a standalone decomposition.

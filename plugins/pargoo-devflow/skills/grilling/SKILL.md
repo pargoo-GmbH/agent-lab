@@ -16,7 +16,7 @@ Interview the user until you reach a shared understanding. Maintain a **design t
 
 Use one skill, conversation, and design tree for **Quick**, **Balanced**, and **Deep**. Depth changes investigation scope and stopping criteria; the question format, fact-finding, user control over decisions, confirmation, and workflow handoff below stay the same.
 
-Select depth in this order: explicit user preference for the current session, project default in `AGENTS.md`, then **Balanced** as the skill fallback. Start with that depth automatically; do not add a setup questionnaire. At the beginning of the session, briefly display the selected depth, for example `Grilling · Balanced`, and mention that the user can switch to Quick, Balanced, or Deep during the session. Do not ask for confirmation of the selected depth or display it before every question.
+Select depth in this order: explicit user preference for the current session, project default in `AGENTS.md` or `CLAUDE.md`, then **Balanced** as the skill fallback. Start with that depth automatically; do not add a setup questionnaire. At the beginning of the session, briefly display the selected depth, for example `Grilling · Balanced`, and mention that the user can switch to Quick, Balanced, or Deep during the session. Do not ask for confirmation of the selected depth or display it before every question.
 
 | Mode | Investigate | Stop investigating when |
 | --- | --- | --- |

@@ -41,6 +41,17 @@ codex plugin add pargoo-devflow@pargoo-agent-lab
 
 Start a new Codex session and select a skill from the installed Plugin.
 
+#### Install Plugin (Claude Code)
+
+```
+/plugin marketplace add pargoo-GmbH/agent-lab
+/plugin install pargoo-devflow@pargoo-agent-lab
+```
+
+Start a new Claude Code session and invoke a skill, for example `/pargoo-devflow:develop`.
+
+`track-code-review-status` reads the Pargoosh Code Review Check Run only through a connected GitHub connector that can read Check Runs. Without one, it reports `unavailable`.
+
 ## Install Individual Skills
 
 Install any skill independently using the [Skills CLI](https://github.com/vercel-labs/skills).

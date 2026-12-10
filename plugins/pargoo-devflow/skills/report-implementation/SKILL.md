@@ -44,8 +44,8 @@ gh issue view <number> --repo <owner/repo> --json title,body,url
    - Gather code, automated-test, verification, and explicit manual-acceptance evidence for every criterion.
    - Review touched files when needed with base-to-head and local diffs or direct file reads. Do not assume a working-tree diff contains committed work.
    - Look for repository skill work when the task included creating or updating skills:
-     - `.agents/skills/<skill-name>/SKILL.md`
-     - related skill reference files, scripts, or assets under `.agents/skills/<skill-name>/`
+     - `.agents/skills/<skill-name>/SKILL.md` or `.claude/skills/<skill-name>/SKILL.md`
+     - related skill reference files, scripts, or assets under `.agents/skills/<skill-name>/` or `.claude/skills/<skill-name>/`
    - Include verification only from commands that actually ran or from explicit user-provided results.
 
 4. **Run the required verification gate**
