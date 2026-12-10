@@ -95,7 +95,7 @@ Nonblocking recommendations: <items with the same fields, or None>
 Verification status: pass/fail/blocked
 Review status: pass/findings/blocked
 Independent review: PASS/FINDINGS/BLOCKED/not performed
-Reviewer: <selected role and thread ID when observable, or launch blocker>
+Reviewer: <selected role and observable reviewer identifiers, labeled by type, including thread ID when available, or launch blocker>
 ```
 
 Omit `Findings` only when the user asked for verification-only output. When all checks pass and no findings are found, write `No findings found.` instead of leaving the section empty.
