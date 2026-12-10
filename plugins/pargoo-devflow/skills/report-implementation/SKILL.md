@@ -43,9 +43,6 @@ gh issue view <number> --repo <owner/repo> --json title,body,url
    - Resolve the intended base from explicit caller context, the current PR base, an explicitly established parent integration branch, or the repository's discovered default branch. Stop if it is ambiguous.
    - Gather code, automated-test, verification, and explicit manual-acceptance evidence for every criterion.
    - Review touched files when needed with base-to-head and local diffs or direct file reads. Do not assume a working-tree diff contains committed work.
-   - Look for repository skill work when the task included creating or updating skills:
-     - `.agents/skills/<skill-name>/SKILL.md` or `.claude/skills/<skill-name>/SKILL.md`
-     - related skill reference files, scripts, or assets under `.agents/skills/<skill-name>/` or `.claude/skills/<skill-name>/`
    - Include verification only from commands that actually ran or from explicit user-provided results.
 
 4. **Run the required verification gate**
@@ -91,7 +88,7 @@ gh issue view <number> --repo <owner/repo> --json title,body,url
    - Fall back to `## Implementation Update` only when no clear short topic can be identified.
    - Write in a neutral project voice. Avoid first-person phrasing such as "I found", "I did not find", "we should", or "I ran" inside the comment.
    - Phrase discoveries as repository facts, e.g. "No current consumers were found under `src/app`..." instead of "I did not find...".
-   - Use `Supporting Work` for completed adjacent work such as created skills, documentation updates, cleanup, or refinements.
+   - Use `Supporting Work` for completed adjacent work such as documentation updates, cleanup, or refinements.
    - Use `Review Notes` for items that need reviewer attention or follow-up, especially warnings, lint warnings, open decisions, or scope checks.
    - Prefer plain markdown unchecked checkboxes for review items. Avoid emoji or decorative icons unless the existing issue style clearly uses them.
 
@@ -132,7 +129,7 @@ Use this structure for the comment unless the existing issue discussion has a cl
 
 ## Supporting Work
 
-- [x] Supporting cleanup, documentation or requirements updates, skill updates, or related work.
+- [x] Supporting cleanup, documentation or requirements updates, or related work.
 
 ## Review Notes
 
@@ -182,7 +179,7 @@ Keep the final response concise. If the comment update fails, do not claim succe
 
 - **Acceptance Criteria**: Include every criterion from the issue and concise supporting evidence. Use checked items only for proven criteria; use unchecked items for explicitly accepted eligible deviations, stating the actual result and decision.
 - **Main Implementation**: Use checkbox list items and map them to issue requirements or completed tasks when available.
-- **Supporting Work**: Include completed adjacent work such as created or updated skills, documentation or requirements updates, cleanup, examples removed, or adjacent refactors. Keep descriptions short and clear.
+- **Supporting Work**: Include completed adjacent work such as documentation or requirements updates, cleanup, examples removed, or adjacent refactors. Keep descriptions short and clear.
 - **Review Notes**: Use unchecked checkbox items for reviewer-facing warnings, known lint warnings, open decisions, follow-ups, scope checks, or items that should be handled separately. Keep the tone factual and neutral.
 - **Verification**: Be honest. Include the passed lint, typecheck, and test commands from the required verification gate. Mark optional checks not run with `[ ]` and a short reason. Do not include failed required checks in an issue comment because the workflow must stop before drafting.
 
@@ -194,7 +191,7 @@ Keep the final response concise. If the comment update fails, do not claim succe
   - Instead of "I did not find a consumer", write "No current consumers were found".
   - Instead of "I ran typecheck", write "`npm run typecheck` passed".
   - Instead of "I think this should be checked", write "Confirm whether this should be checked".
-- Keep section names simple and stable. Prefer `Supporting Work` over broad labels like `Additional Changes` when the content contains skill creation, documentation, requirements updates, or related repository maintenance.
+- Keep section names simple and stable. Prefer `Supporting Work` over broad labels like `Additional Changes` when the content contains documentation, requirements updates, or related repository maintenance.
 - Use icons or emoji only when the target issue already uses that style. For ordinary GitHub issues, use checkboxes to show completed work and review items.
 
 ## Guardrails
