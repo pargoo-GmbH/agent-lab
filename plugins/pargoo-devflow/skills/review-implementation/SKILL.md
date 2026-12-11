@@ -16,7 +16,7 @@ Use this skill to verify and review repository changes before they are described
 
 1. **Build context**
    - Reuse the caller's active Issue and agreed scope; read its current requirements/acceptance criteria, relevant comments and parent Issue context. Never select the latest open Issue or ask for a known URL again. For standalone work without an Issue use explicit task requirements and disclose the absence; inaccessible required Issue information is BLOCKED.
-   - Read repository instructions such as `AGENTS.md` or `CLAUDE.md`, `README`, docs linked from those files, and relevant area-specific guidance.
+   - Read applicable repository instructions, `README`, docs linked from those files, and relevant area-specific guidance.
    - Resolve the intended base from explicit user or downstream-workflow context, an existing PR base, an explicitly established parent integration branch, or the repository's discovered default branch for ordinary work. Do not hardcode a base branch or guess when these signals conflict.
    - Ensure the base ref is available and sufficiently current to support the review. If the intended base cannot be resolved or inspected, mark the review blocked.
    - Inspect the complete committed branch diff against the intended base using merge-base semantics, such as `<base>...HEAD`.
@@ -95,8 +95,10 @@ Nonblocking recommendations: <items with the same fields, or None>
 Verification status: pass/fail/blocked
 Review status: pass/findings/blocked
 Independent review: PASS/FINDINGS/BLOCKED/not performed
-Reviewer: <selected role and thread ID when observable, or launch blocker>
+Reviewer: <selected role and reportable reviewer identifiers, labeled by type, or launch blocker>
 ```
+
+Report only already-observable reviewer identifiers permitted for the recipient, including the thread ID when available and permitted. If no identifier can be reported, retain the selected role and state that no reportable identifier is available. Identifier availability or disclosure is not a review prerequisite. Do not perform additional identity discovery solely to populate this field.
 
 Omit `Findings` only when the user asked for verification-only output. When all checks pass and no findings are found, write `No findings found.` instead of leaving the section empty.
 

@@ -18,7 +18,7 @@ Read and independently compare:
 
 1. GitHub Issue requirements and acceptance criteria, when available.
 2. Relevant Issue comments and clarifications, and parent Issue context for child work, when available.
-3. Project AGENTS.md or CLAUDE.md, applicable local guidance, and canonical documentation.
+3. Applicable project instructions, applicable local guidance, and canonical documentation.
 4. The full relevant Git diff against the established base, including relevant local changes.
 5. Surrounding code, callers, and dependencies needed to understand behavior.
 6. Relevant test and verification results, when available, including what revision they cover. Implementation summaries and claimed check results are leads, not proof of correctness.
