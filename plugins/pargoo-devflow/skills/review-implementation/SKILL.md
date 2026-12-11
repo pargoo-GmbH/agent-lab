@@ -95,8 +95,10 @@ Nonblocking recommendations: <items with the same fields, or None>
 Verification status: pass/fail/blocked
 Review status: pass/findings/blocked
 Independent review: PASS/FINDINGS/BLOCKED/not performed
-Reviewer: <selected role and observable reviewer identifiers, labeled by type, including thread ID when available, or launch blocker>
+Reviewer: <selected role and reportable reviewer identifiers, labeled by type, or launch blocker>
 ```
+
+Report only already-observable reviewer identifiers permitted for the recipient, including the thread ID when available and permitted. If no identifier can be reported, retain the selected role and state that no reportable identifier is available. Identifier availability or disclosure is not a review prerequisite. Do not perform additional identity discovery solely to populate this field.
 
 Omit `Findings` only when the user asked for verification-only output. When all checks pass and no findings are found, write `No findings found.` instead of leaving the section empty.
 
