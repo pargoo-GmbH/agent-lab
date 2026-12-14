@@ -67,9 +67,9 @@ Then run `/reload-plugins` in an open session, or start a new one.
 
 Turn on auto-update in `/plugin` > **Marketplaces** > `pargoo-agent-lab`, or ask your agent:
 
-> Enable auto-update for the `pargoo-agent-lab` marketplace. In `~/.claude/settings.json`, add `"autoUpdate": true` to its `extraKnownMarketplaces` entry (source `github`, repo `pargoo-GmbH/agent-lab`). Keep existing settings and valid JSON, and show me the change before saving.
+> Enable auto-update for the `pargoo-agent-lab` marketplace. In `~/.claude/settings.json`, add `"autoUpdate": true` to its `extraKnownMarketplaces` entry (source `github`, repo `pargoo-GmbH/agent-lab`). Keep existing settings and valid JSON.
 
-Claude Code then installs new versions after the first message of a session, with a delay of up to 10 minutes. Run `/reload-plugins` or start a new session to load them.
+New versions install automatically in later Claude Code sessions. Run `/reload-plugins` or start a new session to load them.
 
 ## Install Individual Skills
 
