@@ -48,28 +48,32 @@ Start a new Codex session and select a skill from the installed Plugin.
 /plugin install pargoo-devflow@pargoo-agent-lab
 ```
 
+**Enable automatic updates (recommended)**
+
+In `~/.claude/settings.json`, set `"autoUpdate": true` in the `extraKnownMarketplaces` entry for `pargoo-agent-lab` (source `github`, repo `pargoo-GmbH/agent-lab`). Preserve existing settings and valid JSON.
+
+Automatic updates may not be detected immediately. To update DevFlow on demand, follow the procedure below.
+
 Start a new Claude Code session and invoke a skill, for example `/pargoo-devflow:develop`.
 
 #### Update Plugin (Claude Code)
 
-Auto-update is off by default for this marketplace, so update manually or turn it on.
+To update DevFlow to the latest version:
 
-**Manual update**
+1. Refresh the marketplace and update the plugin:
 
-```bash
-claude plugin marketplace update pargoo-agent-lab
-claude plugin update pargoo-devflow@pargoo-agent-lab
-```
+   ```bash
+   claude plugin marketplace update pargoo-agent-lab
+   claude plugin update pargoo-devflow@pargoo-agent-lab
+   ```
 
-Then run `/reload-plugins` in an open session, or start a new one.
+2. Verify the installed version of `pargoo-devflow@pargoo-agent-lab`:
 
-**Automatic updates**
+   ```bash
+   claude plugin list
+   ```
 
-Turn on auto-update in `/plugin` > **Marketplaces** > `pargoo-agent-lab`, or ask your agent:
-
-> Enable auto-update for the `pargoo-agent-lab` marketplace. In `~/.claude/settings.json`, add `"autoUpdate": true` to its `extraKnownMarketplaces` entry (source `github`, repo `pargoo-GmbH/agent-lab`). Keep existing settings and valid JSON.
-
-New versions install automatically in later Claude Code sessions. Run `/reload-plugins` or start a new session to load them.
+3. To activate the updated plugin, run `/reload-plugins` in the conversation, start a new session, or restart Claude Desktop. If updating via an agent, it must prompt the user to complete this step.
 
 ## Install Individual Skills
 
