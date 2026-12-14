@@ -50,6 +50,27 @@ Start a new Codex session and select a skill from the installed Plugin.
 
 Start a new Claude Code session and invoke a skill, for example `/pargoo-devflow:develop`.
 
+#### Update Plugin (Claude Code)
+
+Auto-update is off by default for this marketplace, so update manually or turn it on.
+
+**Manual update**
+
+```bash
+claude plugin marketplace update pargoo-agent-lab
+claude plugin update pargoo-devflow@pargoo-agent-lab
+```
+
+Then run `/reload-plugins` in an open session, or start a new one.
+
+**Automatic updates**
+
+Turn on auto-update in `/plugin` > **Marketplaces** > `pargoo-agent-lab`, or ask your agent:
+
+> Enable auto-update for the `pargoo-agent-lab` marketplace. In `~/.claude/settings.json`, add `"autoUpdate": true` to its `extraKnownMarketplaces` entry (source `github`, repo `pargoo-GmbH/agent-lab`). Keep existing settings and valid JSON.
+
+New versions install automatically in later Claude Code sessions. Run `/reload-plugins` or start a new session to load them.
+
 ## Install Individual Skills
 
 Install any skill independently using the [Skills CLI](https://github.com/vercel-labs/skills).
