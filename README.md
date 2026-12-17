@@ -32,6 +32,8 @@ GitHub CLI (gh) is recommended for full GitHub workflow support; otherwise equiv
 - `review-implementation`
 - `creating-pull-requests`
 
+DevFlow keeps workflow State in `.devflow/runtime-states/<session-id>.json` in the session's working directory. Use one DevFlow task per agent session; start a new session for a new task.
+
 #### Install Plugin (Codex)
 
 ```bash
