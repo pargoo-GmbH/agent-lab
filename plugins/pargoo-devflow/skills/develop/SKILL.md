@@ -43,7 +43,7 @@ Read each direct dependency's `SKILL.md` completely immediately before using it,
 
 ## Runtime State
 
-On explicit or automatic activation, establish Runtime State before repository selection or Issue discovery. Read the [Runtime State schema and conventions](references/runtime-state.md) before use if absent from context. Under explicit read-only scope, reconcile available evidence without creating or modifying files.
+On explicit or automatic activation, establish Runtime State before repository selection or Issue discovery. Read the [Runtime State schema and conventions](references/runtime-state.md) before use if absent from context. Under explicit read-only scope, reconcile available evidence but skip all file and directory creation and modification, including Runtime State persistence. Keep actions requiring a verified write blocked.
 
 Derive `.devflow/runtime-states/<session-id>.json` from the execution environment's actual current working directory whenever needed, independently of target checkouts. Use Codex's `CODEX_SESSION_ID` or Claude Code's `CLAUDE_CODE_SESSION_ID`. Require a native ID safe as a single filename component. Never invent one.
 
@@ -368,7 +368,7 @@ On every resume, reconcile the live PR set, including when waiting for a merge:
 
 ## Status Footer
 
-End every response with the complete applicable Footer below, using the same reconciled Runtime State as the JSON. Check each field, including applicable repository and PR details, blockers, next step and awaiting value, against that State. Keep the answer self-contained. Show outstanding operations without blocking unrelated work. Use existing resume and authorization rules to avoid repeating completed work or requesting confirmation already granted. Mark unrecoverable values as unknown and apply the existing stop-or-clarify rules for safe transitions.
+Except when reporting a Runtime State failure, end every response with the complete applicable Footer below. Use the reconciled Runtime State for the Footer and, when persistence applies, the same values for the JSON. Check each field, including applicable repository and PR details, blockers, next step and awaiting value, against that State. Keep the answer self-contained. Show outstanding operations without blocking unrelated work. Use existing resume and authorization rules to avoid repeating completed work or requesting confirmation already granted. Mark unrecoverable values as unknown and apply the existing stop-or-clarify rules for safe transitions.
 
 Before creation, use the standalone footer with `Issue: not created — <short task>` and `Branch/base: not assigned -> <discovered default branch or unresolved>`.
 
