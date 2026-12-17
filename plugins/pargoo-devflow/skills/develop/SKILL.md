@@ -39,7 +39,23 @@ Read each direct dependency's `SKILL.md` completely immediately before using it,
 5. Never hardcode repository names, issue numbers, branch names, or a default branch.
 6. Never infer a release. Use a release PR route only when the user explicitly requests a release.
 7. Never stage, commit, push, open a PR, merge, close an issue, or update GitHub outside an authorized phase, except bounded `required-prs` synchronization below or a separately approved `get-help` Issue comment during an uncertainty interruption. Follow Implementation Authorization below for branch creation and issue linking, and the delegated skill's rules for other writes.
-8. Keep durable task state in GitHub and Git; keep Review Cycle state, scope, and counts in conversational context and the status footer. Do not create state files or tracker comments solely for retry state.
+8. GitHub and Git remain authoritative for durable Task State. Only `develop` accesses the Runtime State file. Pass context to delegated skills and collect their evidence. Runtime State grants no authorization and proves no verification result. Never create tracker comments solely for retries.
+
+## Runtime State
+
+On explicit or automatic activation, establish Runtime State before repository selection or Issue discovery. Read the [Runtime State schema and conventions](references/runtime-state.md) before use if absent from context. Under explicit read-only scope, reconcile available evidence without creating or modifying files.
+
+Derive `.devflow/runtime-states/<session-id>.json` from the execution environment's actual current working directory whenever needed, independently of target checkouts. Use Codex's `CODEX_SESSION_ID` or Claude Code's `CLAUDE_CODE_SESSION_ID`. Require a native ID safe as a single filename component. Never invent one.
+
+- Read State on activation, each new workflow interaction, resume (including compaction) and on-demand State requests. Validate and reuse the established file across repository and task transitions within the workflow. Absence alone never establishes a new workflow. Never replace another workflow's State.
+- Only for a new workflow with no file, create the directory as needed, apply Git exclusion where applicable, then use exclusive creation (fail if the file exists). Initialize from known context, allow unresolved values and validate by readback. This requires no implementation authorization.
+- Inside a Git working tree, establish `*` in `.devflow/runtime-states/.gitignore` during initialization if exclusion is needed. Preserve user rules and leave repository-wide rules, Git metadata and global configuration untouched. Before writing State in a worktree, verify the artifacts (including the local ignore file if present) are untracked and ignored.
+
+Validate JSON structure, version, session identity, harness and workflow association after reading, before writing and before relying on State for consequential transitions.
+
+Reconcile State with conversation, Git and GitHub evidence on entry, resume and State requests, after user decisions, material transitions and delegated results, and before authorization-sensitive actions and every completed response, including interruptions and pauses. Preserve applicable decisions, authorizations and unresolved questions in context. Refresh stale facts, check field consistency and derive the next step and awaiting value from the workflow rules. At each checkpoint, persist only semantic changes and verify by readback.
+
+If expected State is missing, invalid or conflicting, or a required State operation fails, report the specific problem and cause if known and stop the affected operation. Do not reset or reconstruct the file, change storage or fall back to the Footer.
 
 ## Uncertainty Interruptions
 
@@ -61,7 +77,7 @@ This question only discovers existing context; it does not initiate issue creati
 
 ## Reconstruct State
 
-Perform read-only discovery first:
+After establishing Runtime State, perform read-only Task State discovery.
 
 - Resolve the issue repository and verify each relevant checkout independently. When an issue is known, read its latest body, comments, state, relationships, Required Pull Requests section, and linked PRs. Use the full Issue reference when its repository differs from a checkout.
 - Recover implementation branches from direct GitHub issue links or verified issue-associated PR head branches. Check the head repository, remote existence, intended base, and PR state; completed work does not automatically provide a suitable branch for new implementation.
@@ -244,7 +260,7 @@ Route requested changes through existing Implementation Authorization and, for m
 
 Then map each acceptance criterion to credible applicable evidence from code, automated checks, or explicit manual evidence, reconciling any testing feedback with previously identified evidence gaps. If any criterion is incomplete, failed, or unsupported, remain in implementation and state what is missing, unless the developer explicitly accepts a known, eligible deviation. If all criteria appear satisfied or their known eligible deviations are explicitly accepted and reporting applies, recommend it and wait unless already explicitly authorized. Acceptance alone grants no reporting authorization, and authorization does not override the acceptance, review, or verification gates.
 
-Pass `report-implementation` the established Issue, implementation scope and intended base, applicable verification and acceptance evidence, explicit decisions on specific eligible deviations, and active Review Cycle state/scope/count with useful previous findings. Set `independent review required: yes`. Reuse known context; reporting delegates the detailed reviewer assignment to `review-implementation`. Do not spawn the reviewer directly.
+Pass `report-implementation` the established Issue, implementation scope and intended base, applicable verification and acceptance evidence, explicit decisions on specific eligible deviations, and active Review Cycle state/scope/count with useful previous findings. Set `independent review required: yes`. Require immediate handoff of the independent result and evidence for the Review Cycle checkpoint before reporting proceeds. Reuse known context; reporting delegates the detailed reviewer assignment to `review-implementation`. Do not spawn the reviewer directly.
 
 For an issue spanning repositories, hand off every relevant repository, checkout, revision, intended base, and the acceptance evidence across them. Require that coverage in the checks, independent review, and acceptance audit before the delegate drafts or posts the Issue update. Verify the returned coverage before accepting the gate or offering a PR. If the existing gate cannot establish it, report the specific limitation as BLOCKED. Do not substitute partial reports, treat an unreviewed repository as passing, or bypass retry limits.
 
@@ -256,7 +272,7 @@ Only `develop` owns automatic corrections and the attempt counter. `report-imple
 
 Track one cycle per independently initiated review run, including its automatic corrections and re-reviews. When the user authorizes a new reporting/review run, initialize an active cycle at `0/3`; its first completed independent review counts as `1/3`. A later, separately authorized run starts at `0/3` even for the same Issue, branch, implementation scope, or conversation. Earlier counts are history, not the new run's counter.
 
-Reserve the next attempt on dispatch and count a completed independent review once its PASS or FINDINGS result returns. Checks failing before launch consume no independent review; BLOCKED or failed launches are not completed reviews. Preserve completed counts within the active run.
+Before dispatching a new review attempt through reporting, persist and verify the next attempt number as reserved. Immediately on return, clear the reservation, count a completed independent PASS or FINDINGS exactly once and apply the cycle rules below. Checks failing before launch, BLOCKED and failed launches consume no attempt. Persist and verify the result, count and cycle status before corrections, further reporting steps or any approval wait. Reusing completed evidence consumes no attempt.
 
 After authorization of the initial reporting/review transition:
 
@@ -270,7 +286,7 @@ Keep the same active cycle through fixes, commits, revision changes, skill re-in
 
 After a stopped cycle, require explicit user direction before further work. If the developer explicitly accepts specific remaining eligible findings or known acceptance deviations, return to reporting with that decision and the applicable review evidence; do not restart the cycle or repeat review solely to obtain PASS. Reporting must complete before PR preparation. Start another review run only with explicit authorization and resolution of the blocker or a human decision addressing the stop reason. A bare `continue`, repeated skill invocation, or unchanged unresolved blocker does not authorize a restart. Never automatically initialize another cycle to bypass a stop condition or the three-review limit.
 
-On resume, distinguish an active cycle from completed or stopped history. Recover its scope, completed count, last result/stop reason, and reviewed revision/local-change coverage from available conversation and status messages alongside GitHub/Git discovery. Continue only a reliably established active cycle under its existing authorization; a separately authorized new run uses its own counter. If active state or count is uncertain, ask for clarification or stop automatic retry; never silently reset to zero. Do not introduce persistence infrastructure.
+On resume, distinguish an active cycle from completed or stopped history. Reconcile scope, count, reservation and last result or stop reason with Runtime State. Recover reviewed revision and local-change coverage from conversation and GitHub/Git evidence. Continue only a reliably established active cycle under its existing authorization. A separately authorized new run uses its own counter. If the active state, count or outcome of a reserved attempt is uncertain, clarify or stop automatic retry. Never silently reset or redispatch an unresolved attempt.
 
 ## Standalone Issue Route
 
@@ -316,7 +332,7 @@ After `creating-pull-requests` successfully creates and verifies a standalone, c
 
 Resolve `track-code-review-status` by name as an optional dependency, separate from the five mandatory dependencies. Load and follow its instructions, then delegate waiting mode with the verified PR URL or repository and PR number, using its default observation window; no separate initiation approval is needed. Use a one-time status check when the user explicitly requests it. Let that skill own checks, polling, timeouts, and result reporting; do not implement them or create cron jobs here. If the skill is unavailable or monitoring cannot complete, report the limitation without blocking the existing PR workflow.
 
-Active polling may occupy the session. Do not interrupt or unnecessarily delay independent authorized work for monitoring; defer it until that work can progress no further or an appropriate opportunity arises. Keep each PR's identity, current head, and observation outcome separate. Recover pending and ended observations from conversation and status context on resume; do not start a duplicate observation or automatically repeat a completed, declined, timed-out, or otherwise ended window. If observation state cannot be recovered reliably, do not assume it is pending or restart it automatically. Follow the monitoring skill's head-change handling within an active window.
+Active polling may occupy the session. Do not interrupt or unnecessarily delay independent authorized work for monitoring; defer it until that work can progress no further or an appropriate opportunity arises. Keep each PR's identity, current head, and observation outcome separate. On resume, reconcile outstanding operations with conversation and status evidence of pending and ended observations. Do not start a duplicate observation or automatically repeat a completed, declined, timed-out, or otherwise ended window. If observation state cannot be recovered reliably, do not assume it is pending or restart it automatically. Follow the monitoring skill's head-change handling within an active window.
 
 Relay the returned result to the user, restore the appropriate workflow continuation, and preserve local Review Cycle state/count. Remote review results are not local review attempts, a service failure is not itself an implementation defect, and a completed Check Run is neither approval nor evidence that there are no findings. Status alone does not authorize code changes, push, merge, or Issue closure; preserve the existing manual review, merge, and completion checks.
 
@@ -342,7 +358,7 @@ Before resuming implementation edits, reconstruct branch and PR relationships, a
 
 Interpret `continue` as authorization to reconstruct state and apply the specified automatic transitions within the user's scope, not as authorization for protected operations or other phases. A status-only request such as `what is next?` permits reconstruction and a recommendation, not automatic execution. Preserve explicit pauses and declines. Preserve a previously authorized, recoverable **active** Review Cycle and its bounded corrections; do not request another OK merely for its remaining automatic attempts. Completed and stopped cycles remain history; do not resume them or automatically restart them.
 
-Recover testing decisions, pending feedback, and evidence for the applicable implementation from conversation and status context. Apply Finish implementation to unresolved testing or evidence and use the existing footer to show the pending action. Resolve only uncertainty that affects the next safe step. A clear direction to end the testing wait resolves that wait; use Core Rule 2 separately for phase authorization.
+Recover testing decisions, pending feedback and applicable evidence from conversation and status context. Apply Finish implementation to unresolved testing or evidence and reflect the pending action in Runtime State. Resolve only uncertainty that affects the next safe step. A clear direction to end the testing wait resolves that wait; use Core Rule 2 separately for phase authorization.
 
 On every resume, reconcile the live PR set, including when waiting for a merge:
 
@@ -352,25 +368,7 @@ On every resume, reconcile the live PR set, including when waiting for a merge:
 
 ## Status Footer
 
-Before each completed response, including after a user interruption, pause, or
-delegated skill returns, reconcile the current workflow using available GitHub,
-Git, and conversation evidence. Preserve applicable decisions, authorizations,
-unresolved questions, outstanding operations, and Review Cycle state.
-
-Choose the next step and what it is awaiting from that reconciled state. Keep
-independent outstanding operations visible without presenting them as blockers
-to unrelated work. If a required value cannot be reliably recovered, say so;
-do not guess or silently reset review state. Use existing resume and
-authorization rules rather than repeating completed work or requesting
-confirmation already granted.
-
-Before sending the response, check the applicable footer template field by field:
-include every required field and applicable multi-repository or PR detail, and
-ensure its values, blockers, next step, and awaiting state agree with the
-reconciled state. Mark unrecoverable values as unknown where appropriate; follow
-the existing stop-or-clarify rules when they are required for a safe transition.
-End every response with the complete applicable footer below, using that same
-state. Keep the final answer self-contained.
+End every response with the complete applicable Footer below, using the same reconciled Runtime State as the JSON. Check each field, including applicable repository and PR details, blockers, next step and awaiting value, against that State. Keep the answer self-contained. Show outstanding operations without blocking unrelated work. Use existing resume and authorization rules to avoid repeating completed work or requesting confirmation already granted. Mark unrecoverable values as unknown and apply the existing stop-or-clarify rules for safe transitions.
 
 Before creation, use the standalone footer with `Issue: not created — <short task>` and `Branch/base: not assigned -> <discovered default branch or unresolved>`.
 
@@ -388,7 +386,7 @@ Next step: <one recommended phase>
 Awaiting: <specific user authorization or manual event>
 ```
 
-For split issues:
+For split issues, show `parent_task` as the parent and `task` as the selected child. During parent-level work, show `task` as the parent with no current child. Use the verified route for each repository.
 
 ```text
 Parent issue: <number and short title>
