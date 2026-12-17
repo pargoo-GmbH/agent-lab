@@ -50,7 +50,7 @@ Derive `.devflow/runtime-states/<session-id>.json` from the execution environmen
 
 - Read State on activation, each new workflow interaction, resume (including compaction) and on-demand State requests. Validate and reuse the established file across repository and task transitions within the workflow. Absence alone never establishes a new workflow. Never replace another workflow's State.
 - Only for a new workflow with no file, create the directory as needed, apply Git exclusion where applicable, then use exclusive creation (fail if the file exists). Initialize from known context, allow unresolved values and validate by readback. This requires no implementation authorization.
-- Inside a Git working tree, establish `*` in `.devflow/runtime-states/.gitignore` during initialization if exclusion is needed. Preserve user rules and leave repository-wide rules, Git metadata and global configuration untouched. Before writing State in a worktree, verify the State file, and any ignore file DevFlow created, are untracked and ignored. Never modify a tracked ignore file.
+- Inside a Git working tree, establish `*` in `.devflow/runtime-states/.gitignore` during initialization if exclusion is needed. Preserve user rules and leave repository-wide rules, Git metadata and global configuration untouched. Before writing State in a worktree, verify the State file, and any ignore file DevFlow created or modified, are untracked and ignored. Never modify a tracked ignore file.
 
 Validate JSON structure, version, session identity, harness and workflow association after reading, before writing and before relying on State for consequential transitions.
 
