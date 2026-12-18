@@ -40,7 +40,7 @@ Read each direct dependency's `SKILL.md` completely immediately before using it,
 6. Never infer a release. Use a release PR route only when the user explicitly requests a release.
 7. Never stage, commit, push, open a PR, merge, close an issue, or update GitHub outside an authorized phase, except bounded `required-prs` synchronization below or a separately approved `get-help` Issue comment during an uncertainty interruption. Follow Implementation Authorization below for branch creation and issue linking, and the delegated skill's rules for other writes.
 8. GitHub and Git remain authoritative for durable Task State. Only `develop` accesses the Runtime State file. Pass context to delegated skills and collect their evidence. Runtime State grants no authorization and proves no verification result. Never create tracker comments solely for retries.
-9. Keep responses concise and self-contained. Give the result, explain relevant blockers and identify one next action or required decision. Mention relevant outstanding operations without blocking independent work.
+9. Keep responses concise and self-contained. Give the result, explain relevant blockers and identify one next action or required decision. Mention relevant outstanding operations without blocking independent work. When a response waits on the user, end it with that request as its own short paragraph starting with `**Decision needed:**`. Add nothing after it, and do not cite which skill requires it unless the user asks. When a skill or template already defines how to ask, use that format instead.
 
 ## Runtime State
 
