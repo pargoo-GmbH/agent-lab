@@ -110,6 +110,8 @@ Before reporting **all PRs prepared**, recheck the recorded or unambiguously rec
 
 After reconciliation, route apparently complete implementation awaiting acceptance or reporting through Finish implementation before recommending reporting, even when manual evidence is missing. For a split parent, use the parent integration gate after required child delivery. Preserve existing reporting and Review Cycle re-entry rules.
 
+For split work, apply the dependency and readiness rules in Split Issue Route before selecting a phase, including on resume and when a child’s implementation or report is already complete.
+
 Use the first matching state. Prioritize actionable required work even when another PR is open or merged. Keep deferred remote reviews and pending correction decisions visible. Set `awaiting` to `none` during automatic transitions, authorized automatic corrections and active remote monitoring or evaluation. Otherwise wait for the required authorization or manual event.
 
 1. **Needs discovery**: the task or issue has only a rough idea, links, or materially incomplete requirements.
@@ -303,9 +305,9 @@ On `continue`, apply the completeness check and distinguish merge status from Is
 
 ## Split Issue Route
 
-Preserve the single-repository child-to-parent integration route. For unrelated repositories, apply the approved integration route separately in each repository. Use its verified parent integration branch where applicable, or its discovered default for independent delivery. Do not invent branches or parent PRs. Deliver existing child issues sequentially unless the user explicitly chooses another safe order.
+Preserve the single-repository child-to-parent integration route. For unrelated repositories, apply the approved integration route separately in each repository. Use its verified parent integration branch where applicable, or its discovered default for independent delivery. Do not invent branches or parent PRs. Deliver independently verifiable children sequentially unless the user explicitly chooses another safe order. When acceptance requires exercising several children’s changes together, apply Joint local verification and delivery.
 
-For each child:
+For each child on the sequential route:
 
 1. Reconstruct parent, child, branch, dependency, and PR state.
 2. Select the next unblocked child by dependency order, foundational value, and risk reduction.
@@ -322,6 +324,24 @@ After all required child delivery is verified:
 1. If parent-owned implementation remains, use the existing assessment, implementation authorization, and branch setup for that scope. Use Finish implementation for parent acceptance, including integrated functionality delivered entirely by children. Where no parent PR is required, verify acceptance from delivered child work. For applicable integration reporting, use the existing integrated `report-implementation` gate against the relevant discovered default branches.
 2. After applicable reporting succeeds and its evidence remains current, automatically delegate `creating-pull-requests` preparation for genuine parent-owned requirements only, with the verified destination, base and Issue closure context. Preserve the standalone route's preparation and publication boundaries and manual review and merge.
 3. Apply the aggregate completeness and separate Issue closure checks.
+
+### Joint local verification and delivery
+
+Identify the participating children and shared checks from the approved scope, dependencies, and acceptance criteria. Use the existing parent and child plan and ask only when ambiguity affects the next step. A merge or deployment order alone leaves independently verifiable children on the sequential route. If a prerequisite must merge before another child can build, follow the sequential route if the prerequisite can pass its own delivery gates. Otherwise surface the conflict in the delivery plan.
+
+Apply the existing assessment, implementation authorization, and branch setup to each participating child. Select the next child that can be implemented locally without waiting for another participating child’s report, PR, or merge. Authorization for one child applies to that child’s scope.
+
+Implement the participating changes locally and require the shared checks to pass before offering a commit checkpoint or beginning guided user acceptance testing, independent review, reporting, or PR preparation. If the user’s help is needed to run a required check, ask for that check and its result. Use Finish implementation to offer guided user testing when the user can meaningfully evaluate the integrated behavior. Respect the testing decision and any pending feedback, then apply the existing per-child reporting authorization, independent Review Cycle, and report approval.
+
+Before running a shared check, identify each participating checkout and revision, including the relevant staged, unstaged, and untracked content. Verify which running build or process serves the check, which content it uses, and which connections and setup the scenario exercises. Use the existing verification evidence to record the scenario, result, and implementation that actually ran. At the end of the check, confirm that the recorded implementation was exercised throughout. If a reload, rebuild, or other change makes that uncertain, rerun the affected check against identifiable content.
+
+Before offering guided testing, verify that the running implementation represents the intended content. Tie user feedback to the implementation the user actually exercised. On resume and before review, reporting, PR preparation, or publication, compare the intended content and relevant setup with the recorded evidence. Reuse results only for the content and behavior they demonstrably cover. Repeat affected checks when relevant content or setup changed or its identity is uncertain. Renew guided testing when the change affects what the user evaluated. Follow the existing reporting and Review Cycle rules for any affected child.
+
+Before preparing any participating child’s PR or delegating its preparation, verify that every applicable report for the participating children has completed successfully, including any required posting, and that the supporting evidence remains current. Apply this gate to the whole group on entry and resume. A report awaiting posting approval keeps PR preparation pending for every participating child. Reuse successful reports while their coverage still applies.
+
+Once the gate passes, reconcile the required PRs. For each outstanding deliverable, explicitly ask `creating-pull-requests` to prepare its complete PR preview for a grouped proposal. Present the full set with the intended merge or deploy order before requesting publication approval. If a required PR preview is blocked, explain what is needed to complete the set. Preserve each deliverable’s verified destination, base, and Issue references.
+
+Relay the approval questions supplied by `creating-pull-requests` under Core Rule 2. Delegate each explicitly approved operation with its shown PR preview and the actual user authorization. Leave other operations pending and honor any condition the user places on publication. On resume, reuse verified existing PRs and approvals that still apply to the shown operations. Reconcile uncertain outcomes before retrying. Apply the existing synchronization, monitoring, manual merge, and completion rules.
 
 ### Issue references for delivery PRs
 

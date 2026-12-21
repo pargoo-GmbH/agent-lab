@@ -127,7 +127,13 @@ Before any push or PR creation, show:
 - separate PR base branch
 - linked issue and closing references
 
-Use the preview template from [references/TEMPLATES.md](references/TEMPLATES.md). If the user has already explicitly specified the PR type, include it in the preview and request publication approval, identifying the type in the question. Otherwise, ask whether to create a regular or draft PR, making clear that the selection authorizes the presented publication operation. Stop and wait. An unambiguous selection approves that operation with the selected type; do not require another confirmation. If approval is ambiguous and no type has been selected, clarify only the missing decision before proceeding.
+Use the PR preview template from [references/TEMPLATES.md](references/TEMPLATES.md).
+
+When a caller explicitly requests a PR preview to present as part of a grouped proposal, use the approval rules below to prepare the complete PR preview and its publication approval question. Return both, or any blocker, to the caller and stop before asking the user or waiting for approval.
+
+When a caller requests publication of a PR whose preview was presented as part of a grouped proposal, require the exact PR preview shown and the user’s explicit approval of that operation. Verify the approval from the user’s message in context or a verbatim message identified by the host as coming from the user. Apply the approval rules below before proceeding to Step 6. If the approval is missing or inapplicable, return the blocker to the caller. A caller’s summary or delegation alone supplies no approval.
+
+If applicable repository instructions or an explicit user request establish the PR type, include it in the PR preview and request publication approval, identifying the type in the question. Otherwise, ask whether to create a regular PR or a Draft PR, making clear that the selection authorizes the presented publication operation. For direct and ordinary delegated preparation, show the PR preview, ask the approval question, and wait. An unambiguous selection approves that operation with the selected type. If approval is ambiguous and no type has been selected, clarify only the missing decision before proceeding.
 
 ### Step 6: Push and open PR, or provide fallback handoff
 
