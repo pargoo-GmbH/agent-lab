@@ -305,7 +305,7 @@ On `continue`, apply the completeness check and distinguish merge status from Is
 
 ## Split Issue Route
 
-Preserve the single-repository child-to-parent integration route. For unrelated repositories, apply the approved integration route separately in each repository. Use its verified parent integration branch where applicable, or its discovered default for independent delivery. Do not invent branches or parent PRs. Deliver independently verifiable children sequentially unless the user explicitly chooses another safe order. When acceptance requires exercising several children’s changes together, apply Joint local verification and delivery.
+Preserve the single-repository child-to-parent integration route. For unrelated repositories, apply the approved integration route separately in each repository. Use its verified parent integration branch where applicable, or its discovered default for independent delivery. Do not invent branches or parent PRs. Use the approved scope, dependencies, and acceptance criteria to choose the delivery route. Apply Joint local verification and delivery when the approved behavior depends on several children’s changes working together, even if each child lists only isolated checks, or when approved acceptance criteria require exercising those changes together. Otherwise, deliver independently verifiable children sequentially unless the user explicitly chooses another safe order.
 
 For each child on the sequential route:
 
